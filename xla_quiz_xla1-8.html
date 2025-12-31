@@ -1,0 +1,3644 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ôn trắc nghiệm Xử lý ảnh số (XLA1–XLA8)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --good: #16a34a;
+      --bad: #dc2626;
+      --warn: #d97706;
+      --chip: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 20px 16px;
+      background: linear-gradient(120deg, rgba(37,99,235,.95), rgba(99,102,241,.95));
+      color: white;
+    }
+    header .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: .2px;
+    }
+    header p {
+      margin: 6px 0 0 0;
+      opacity: .95;
+      max-width: 820px;
+    }
+    main {
+      max-width: 1040px;
+      margin: 18px auto 48px auto;
+      padding: 0 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 16px;
+    }
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+    }
+    .muted { color: var(--muted); }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .row > * { flex: 0 0 auto; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn:hover { border-color: #cbd5e1; }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    .btn.primary:hover { background: var(--primary-2); border-color: var(--primary-2); }
+    .btn.ghost {
+      background: transparent;
+      border-color: rgba(255,255,255,.55);
+      color: white;
+    }
+    .btn.ghost:hover {
+      background: rgba(255,255,255,.12);
+      border-color: rgba(255,255,255,.85);
+    }
+    .btn.danger {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: white;
+    }
+    .btn.small { padding: 6px 10px; border-radius: 10px; font-size: 13px; }
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .pill strong { color: var(--text); }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+    .chapters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 520px) {
+      .chapters { grid-template-columns: 1fr; }
+    }
+    label.cb {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fff;
+    }
+    label.cb:hover { border-color: #cbd5e1; }
+    label.cb input { margin-top: 3px; }
+    label.cb .t { font-weight: 700; }
+    label.cb .d { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .field {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .field label {
+      font-weight: 700;
+      font-size: 13px;
+    }
+    select, input[type="number"] {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    select:focus, input[type="number"]:focus {
+      border-color: rgba(37,99,235,.55);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.15);
+    }
+    .toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      margin-top: 10px;
+    }
+    .toggle .left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toggle .left .t { font-weight: 800; }
+    .toggle .left .d { color: var(--muted); font-size: 13px; }
+    .toggle input[type="checkbox"] {
+      width: 44px; height: 24px;
+      accent-color: var(--primary);
+    }
+    /* Quiz */
+    #screen-quiz, #screen-result { display: none; }
+    .qhead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .qtitle {
+      font-weight: 900;
+      font-size: 16px;
+      margin: 8px 0 0 0;
+    }
+    .qmeta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .chip {
+      background: var(--chip);
+      border: 1px solid #dbeafe;
+      color: #1e3a8a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip.gray {
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .progress {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(37,99,235,.95), rgba(99,102,241,.95));
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .opt {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .opt:hover { border-color: #cbd5e1; }
+    .opt .k {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+    .opt.selected {
+      border-color: rgba(37,99,235,.55);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+    }
+    .opt.correct {
+      border-color: rgba(22,163,74,.55);
+      box-shadow: 0 0 0 4px rgba(22,163,74,.12);
+    }
+    .opt.wrong {
+      border-color: rgba(220,38,38,.55);
+      box-shadow: 0 0 0 4px rgba(220,38,38,.12);
+    }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .feedback.good { border-color: rgba(22,163,74,.45); background: rgba(22,163,74,.06); }
+    .feedback.bad { border-color: rgba(220,38,38,.45); background: rgba(220,38,38,.06); }
+    .feedback .t { font-weight: 900; }
+    .feedback .e { margin-top: 6px; color: var(--muted); white-space: pre-line; }
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 920px) {
+      .result-grid { grid-template-columns: 1fr; }
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 900;
+    }
+    tr:last-child td { border-bottom: none; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 12px;
+      background: #fff;
+    }
+    .tag.good { border-color: rgba(22,163,74,.45); color: var(--good); }
+    .tag.bad { border-color: rgba(220,38,38,.45); color: var(--bad); }
+    details summary {
+      cursor: pointer;
+      font-weight: 900;
+    }
+    details .note {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px 24px 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    code.inline {
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Ôn trắc nghiệm Xử lý ảnh số (XLA1–XLA8)</h1>
+      <p>
+        Web HTML chạy offline để luyện trắc nghiệm theo 8 chương slide (Giới thiệu → Nhận dạng).
+        Có 160 câu hỏi (20 câu/chương), kèm giải thích ngắn.
+      </p>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="btn-open-notes" type="button">Tóm tắt nhanh</button>
+      <button class="btn ghost" id="btn-reset" type="button" title="Xóa thống kê lưu trong trình duyệt">Reset</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Setup -->
+  <section id="screen-setup" class="grid">
+    <div class="card">
+      <h2>1) Chọn phạm vi ôn</h2>
+      <div class="muted">Chọn chương muốn luyện. Bạn có thể chọn nhiều chương cùng lúc.</div>
+
+      <div class="row" style="margin-top:10px">
+        <button class="btn small" id="btn-select-all" type="button">Chọn tất cả</button>
+        <button class="btn small" id="btn-select-none" type="button">Bỏ chọn</button>
+        <span class="pill"><strong id="count-selected">0</strong> chương được chọn</span>
+      </div>
+
+      <div class="chapters" id="chapter-list"></div>
+
+      <div class="divider"></div>
+
+      <h2>2) Cấu hình bài luyện</h2>
+
+      <div class="field">
+        <label for="mode">Chế độ</label>
+        <select id="mode">
+          <option value="practice" selected>Luyện tập (hiện đáp án + giải thích ngay)</option>
+          <option value="exam">Thi thử (không hiện đáp án cho đến khi nộp)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="numq">Số câu hỏi</label>
+        <select id="numq">
+          <option value="10">10 câu</option>
+          <option value="20" selected>20 câu</option>
+          <option value="30">30 câu</option>
+          <option value="50">50 câu</option>
+          <option value="all">Tất cả câu của chương đã chọn</option>
+        </select>
+      </div>
+
+      <div class="toggle">
+        <div class="left">
+          <div class="t">Trộn thứ tự đáp án</div>
+          <div class="d">Giúp tránh học vẹt theo vị trí A/B/C/D.</div>
+        </div>
+        <input id="shuffleChoices" type="checkbox" checked />
+      </div>
+
+      <div class="toggle">
+        <div class="left">
+          <div class="t">Trộn thứ tự câu hỏi</div>
+          <div class="d">Khuyến nghị bật.</div>
+        </div>
+        <input id="shuffleQuestions" type="checkbox" checked />
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <button class="btn primary" id="btn-start" type="button">Bắt đầu</button>
+        <span class="muted" id="bank-info"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Thống kê nhanh</h2>
+      <div class="muted">Lưu trong trình duyệt (localStorage). Reset nếu muốn xóa.</div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <span class="pill">Số lần làm: <strong id="stat-attempts">0</strong></span>
+        <span class="pill">Điểm cao nhất: <strong id="stat-best">—</strong></span>
+      </div>
+
+      <div class="divider"></div>
+
+      <details id="notes" open>
+        <summary>Tóm tắt nhanh theo chương (cheat sheet)</summary>
+        <div class="note" id="notes-body"></div>
+      </details>
+
+      <div class="divider"></div>
+
+      <details>
+        <summary>Mẹo ôn trắc nghiệm</summary>
+        <div class="note">
+          <ul>
+            <li>Làm chế độ <strong>Thi thử</strong> trước để kiểm tra thật.</li>
+            <li>Sau khi nộp, bấm <strong>Luyện câu sai</strong> để tập trung cải thiện.</li>
+            <li>Khi gặp câu liên quan công thức, hãy nhớ bối cảnh: miền không gian/tần số, point/neighborhood, additive/subtractive, v.v.</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="screen-quiz">
+    <div class="card">
+      <div class="qhead">
+        <div>
+          <div class="qmeta">
+            <span class="chip" id="meta-chapter">XLA1</span>
+            <span class="chip gray" id="meta-id">XLA1-01</span>
+            <span class="chip gray" id="meta-topic">—</span>
+            <span class="chip gray" id="meta-diff">Độ khó: —</span>
+          </div>
+          <div class="qtitle" id="qtext"></div>
+        </div>
+        <div class="row">
+          <span class="pill">Câu <strong id="qindex">1</strong>/<strong id="qtotal">1</strong></span>
+          <span class="pill">Điểm: <strong id="qscore">0</strong></span>
+          <button class="btn" id="btn-exit" type="button">Thoát</button>
+        </div>
+      </div>
+
+      <div class="progress"><div id="bar"></div></div>
+
+      <div class="options" id="options"></div>
+
+      <div id="feedback" class="feedback" style="display:none" aria-live="polite">
+        <div class="t" id="fb-title"></div>
+        <div class="e" id="fb-expl"></div>
+      </div>
+
+      <div class="nav" id="nav"></div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="screen-result">
+    <div class="card">
+      <h2>Kết quả</h2>
+      <div class="row">
+        <span class="pill">Điểm: <strong id="r-score">0</strong>/<strong id="r-total">0</strong></span>
+        <span class="pill">Tỷ lệ đúng: <strong id="r-percent">0%</strong></span>
+        <span class="pill">Chế độ: <strong id="r-mode">—</strong></span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="result-grid">
+        <div>
+          <h2>Phân tích theo chương</h2>
+          <div class="muted">Giúp bạn biết chương nào cần ôn lại.</div>
+          <div class="divider"></div>
+          <div id="r-breakdown"></div>
+        </div>
+
+        <div>
+          <h2>Hành động</h2>
+          <div class="muted">Gợi ý vòng ôn tiếp theo.</div>
+          <div class="divider"></div>
+          <div class="row">
+            <button class="btn primary" id="btn-retry" type="button">Làm lại (cùng cấu hình)</button>
+            <button class="btn" id="btn-wrong" type="button">Luyện câu sai</button>
+            <button class="btn" id="btn-back" type="button">Về màn hình chọn</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <details open>
+            <summary>Câu làm sai / bỏ trống</summary>
+            <div class="note" id="r-wrong-list"></div>
+          </details>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    Ghi chú: File này chạy hoàn toàn offline. Mọi dữ liệu thống kê chỉ lưu trong trình duyệt (localStorage) trên máy của bạn.
+  </div>
+</footer>
+
+<script>
+const CHAPTERS = [
+  { id: "XLA1", name: "Chương 1 – Giới thiệu", desc: "Khái niệm, pipeline, mức xử lý, ứng dụng." },
+  { id: "XLA2", name: "Chương 2 – Cơ bản", desc: "Hệ thị giác, phổ điện từ, lấy mẫu & lượng tử, độ phân giải." },
+  { id: "XLA3", name: "Chương 3 – Nâng cao chất lượng ảnh", desc: "Biến đổi mức xám, histogram, lọc không gian, nhiễu." },
+  { id: "XLA4", name: "Chương 4 – Hệ màu & kỹ thuật in", desc: "Bitmap vs vector, định dạng ảnh, RGB/CMY/HSV, halftoning." },
+  { id: "XLA5", name: "Chương 5 – Phát hiện biên", desc: "Gradient, các toán tử, Canny, phân vùng & Otsu." },
+  { id: "XLA6", name: "Chương 6 – Nén ảnh", desc: "Dư thừa, lossless, JPEG, DCT, lượng tử, đánh giá." },
+  { id: "XLA7", name: "Chương 7 – Xử lý hình thái", desc: "SE, erosion/dilation, opening/closing, ứng dụng." },
+  { id: "XLA8", name: "Chương 8 – Nhận dạng ảnh", desc: "Supervised/unsupervised, k-means, k-NN, Hopfield/Kohonen." },
+];
+
+const NOTES = {
+  XLA1: [
+    "Ảnh mô hình hóa: f(x,y); pixel là phần tử ảnh.",
+    "3 mức xử lý: mức thấp (ảnh→ảnh), mức trung (ảnh→thuộc tính), mức cao (thuộc tính→hiểu cảnh).",
+    "Pipeline: thu nhận → tăng cường/khôi phục → xử lý hình thái → phân vùng → biểu diễn & mô tả → nhận dạng → (nén/ảnh màu/miền bài toán).",
+    "Ứng dụng: y tế (CT/MRI), pháp luật (biển số/vân tay), công nghiệp, hàng không, v.v."
+  ],
+  XLA2: [
+    "HVS: mắt – dây thần kinh thị giác – não; retina có rods & cones; fovea cho thị lực cao.",
+    "Phổ điện từ: c = λf; E = hf; ánh sáng nhìn thấy ~ 400–700nm.",
+    "Lấy mẫu rời rạc hóa không gian; lượng tử hóa rời rạc hóa mức cường độ.",
+    "Độ phân giải: W×H, PPI; mức xám: b bit → 2^b mức."
+  ],
+  XLA3: [
+    "Enhancement: làm nổi bật chi tiết/giảm nhiễu; chia theo miền không gian và miền tần số.",
+    "Point processing: s=T(r). Ví dụ: negative, threshold, log s=c·log(1+r), gamma s=c·r^γ.",
+    "Histogram & cân bằng histogram: tăng tương phản bằng ánh xạ mức xám.",
+    "Neighborhood processing: lọc trung bình/gaussian/median; Max cho pepper, Min cho salt; midpoint=(max+min)/2.",
+    "Restoration dựa mô hình suy giảm; nhiễu tuần hoàn xử lý tốt trong miền tần số."
+  ],
+  XLA4: [
+    "Bitmap (raster) = lưới pixel; Vector = mô tả hình học, scale không vỡ hình.",
+    "Định dạng cơ bản: JPG (lossy), TIFF (lossless, lớn), PNG (lossless), GIF (≤256 màu).",
+    "RGB là mô hình màu cộng; CMY/CMYK là màu trừ (in ấn); RGB→CMY: C=1-R, M=1-G, Y=1-B (chuẩn hóa).",
+    "HSV tách Hue/Saturation/Value; halftoning/dithering/error diffusion mô phỏng mức xám khi in."
+  ],
+  XLA5: [
+    "Biên: step/ramp/roof. Edge detection dựa vào thay đổi cường độ lớn.",
+    "Gradient: |G|≈|Gx|+|Gy|; toán tử Roberts (2×2), Prewitt/Sobel (3×3).",
+    "Đạo hàm bậc 2: Laplacian, LoG/DoG.",
+    "Canny: Gaussian smoothing → gradient → non-maximum suppression → double threshold + hysteresis.",
+    "Segmentation: discontinuity vs similarity; Otsu chọn ngưỡng tối ưu bằng between-class variance."
+  ],
+  XLA6: [
+    "Nén ảnh: giảm dung lượng & băng thông; loại bỏ dư thừa (coding/spatial).",
+    "Lossless: RLC, Huffman (prefix code), LZW (dictionary-based).",
+    "JPEG: chia khối 8×8 → DCT → lượng tử hóa → zig-zag → RLE/entropy coding.",
+    "DCT: tập trung năng lượng ở tần số thấp; lượng tử hóa là nguồn chính gây loss.",
+    "Đánh giá: chủ quan & khách quan (RMS/MSE/SNR/PSNR...)."
+  ],
+  XLA7: [
+    "Morphology dùng SE để biến đổi hình dạng trên ảnh nhị phân.",
+    "Erosion: 'fit' → co đối tượng; Dilation: 'hit' → giãn đối tượng.",
+    "Opening = erosion rồi dilation (loại vật nhỏ, phá nối hẹp).",
+    "Closing = dilation rồi erosion (lấp lỗ/khe, nối đứt nhỏ).",
+    "Ứng dụng: lọc nhiễu hình dạng, fill region, làm trơn biên."
+  ],
+  XLA8: [
+    "Nhận dạng: gán đối tượng vào lớp dựa trên quy luật/thuật toán; biểu diễn bằng vector đặc trưng.",
+    "Học có giám sát: có mẫu chuẩn; dễ đánh giá. Không giám sát: tự tổ chức/cluster.",
+    "Thuật toán không giám sát: k-means, khoảng cách lớn nhất, ISODATA (mềm dẻo, tách/nhóm lớp).",
+    "k láng giềng (k-NN): dựa khoảng cách trong không gian đối tượng.",
+    "Mạng nơ ron: Hopfield (giám sát, tự kết hợp, -1/1), Kohonen (SOM, cạnh tranh, kích hoạt lân cận)."
+  ],
+};
+
+const QUESTION_BANK = [
+  {
+    "id": "XLA1-01",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong mô hình toán học của ảnh số, ảnh thường được biểu diễn bởi hàm nào?",
+    "choices": [
+      "f(x)",
+      "f(x,y)",
+      "f(t)",
+      "f(x,y,z)"
+    ],
+    "answer": 1,
+    "explanation": "Ảnh được mô hình hóa như hàm 2 chiều f(x,y), trong đó (x,y) là tọa độ không gian và f là cường độ tại điểm đó."
+  },
+  {
+    "id": "XLA1-02",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phần tử ảnh tại vị trí (x,y) được gọi là gì?",
+    "choices": [
+      "Voxel",
+      "Pixel",
+      "Vector",
+      "Kernel"
+    ],
+    "answer": 1,
+    "explanation": "Trong ảnh số, phần tử tại tọa độ (x,y) gọi là pixel."
+  },
+  {
+    "id": "XLA1-03",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Khi nào ta gọi là ảnh số (digital image)?",
+    "choices": [
+      "Khi ảnh có màu RGB",
+      "Khi x,y và f nhận giá trị hữu hạn, rời rạc",
+      "Khi ảnh có độ phân giải cao",
+      "Khi ảnh lưu dưới dạng JPEG"
+    ],
+    "answer": 1,
+    "explanation": "Ảnh số là trường hợp x, y và giá trị cường độ f đều rời rạc và hữu hạn."
+  },
+  {
+    "id": "XLA1-04",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Ảnh màu theo mô hình RGB thường cần bao nhiêu giá trị cho mỗi điểm ảnh?",
+    "choices": [
+      "1 giá trị",
+      "2 giá trị",
+      "3 giá trị",
+      "4 giá trị"
+    ],
+    "answer": 2,
+    "explanation": "Ảnh RGB lưu 3 kênh: R, G, B → 3 giá trị cho mỗi pixel."
+  },
+  {
+    "id": "XLA1-05",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phát biểu nào mô tả đúng 'xử lý ảnh số' theo slide?",
+    "choices": [
+      "Đầu vào là ảnh, đầu ra là chuỗi văn bản",
+      "Đầu vào và đầu ra đều là ảnh",
+      "Đầu vào là tín hiệu âm thanh",
+      "Chỉ áp dụng cho ảnh nhị phân"
+    ],
+    "answer": 1,
+    "explanation": "Slide nhấn mạnh xử lý ảnh số là quá trình mà đầu vào và đầu ra đều là ảnh (có thể kèm tách thuộc tính, tăng cường, nhận dạng...)."
+  },
+  {
+    "id": "XLA1-06",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Hai mục tiêu chính của xử lý ảnh số là gì?",
+    "choices": [
+      "Tăng FPS và giảm ping",
+      "Cải thiện ảnh cho mắt người và chuẩn bị ảnh cho máy xử lý/lưu trữ/truyền",
+      "Chỉ để nén ảnh",
+      "Chỉ để vẽ đồ họa 3D"
+    ],
+    "answer": 1,
+    "explanation": "Theo slide: (1) cải thiện thông tin ảnh cho người quan sát; (2) xử lý để lưu trữ, truyền, hiển thị hoặc phục vụ thị giác máy."
+  },
+  {
+    "id": "XLA1-07",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Xử lý ảnh mức thấp (low-level) thường có dạng nào?",
+    "choices": [
+      "Ảnh → Ảnh",
+      "Ảnh → Thuộc tính",
+      "Thuộc tính → Hiểu cảnh",
+      "Văn bản → Ảnh"
+    ],
+    "answer": 0,
+    "explanation": "Mức thấp: đầu vào ảnh, đầu ra ảnh (khử nhiễu, tăng tương phản, làm sắc nét...)."
+  },
+  {
+    "id": "XLA1-08",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Xử lý ảnh mức trung (mid-level) thường có dạng nào?",
+    "choices": [
+      "Ảnh → Ảnh",
+      "Ảnh → Thuộc tính",
+      "Thuộc tính → Hiểu cảnh",
+      "Ảnh → Âm thanh"
+    ],
+    "answer": 1,
+    "explanation": "Mức trung: ảnh → thuộc tính (ví dụ: phân vùng, trích chọn đặc trưng, nhận dạng đối tượng...)."
+  },
+  {
+    "id": "XLA1-09",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Xử lý ảnh mức cao (high-level) thường có dạng nào?",
+    "choices": [
+      "Ảnh → Ảnh",
+      "Ảnh → Thuộc tính",
+      "Thuộc tính → Hiểu ảnh/cảnh",
+      "Âm thanh → Ảnh"
+    ],
+    "answer": 2,
+    "explanation": "Mức cao: từ thuộc tính/đặc trưng suy ra ý nghĩa/hiểu cảnh."
+  },
+  {
+    "id": "XLA1-10",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong chuỗi khối xử lý ảnh, bước nào thường xảy ra ngay sau 'Segmentation'?",
+    "choices": [
+      "Image Acquisition",
+      "Representation & Description",
+      "Image Compression",
+      "Image Enhancement"
+    ],
+    "answer": 1,
+    "explanation": "Pipeline điển hình: Segmentation → Representation & Description → Object Recognition."
+  },
+  {
+    "id": "XLA1-11",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Mục đích chính của 'Segmentation' là gì?",
+    "choices": [
+      "Tăng số màu của ảnh",
+      "Chia ảnh thành các vùng/đối tượng có ý nghĩa",
+      "Nén ảnh để giảm dung lượng",
+      "Chuyển ảnh sang âm bản"
+    ],
+    "answer": 1,
+    "explanation": "Phân vùng (segmentation) nhằm tách ảnh thành các vùng/đối tượng phục vụ mô tả và nhận dạng."
+  },
+  {
+    "id": "XLA1-12",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "'Image Compression' trong pipeline nhằm mục đích chính nào?",
+    "choices": [
+      "Tạo ảnh mới đẹp hơn",
+      "Giảm dung lượng lưu trữ/truyền tải",
+      "Tìm biên của ảnh",
+      "Chuyển đổi hệ màu RGB→HSV"
+    ],
+    "answer": 1,
+    "explanation": "Nén ảnh dùng để giảm số bit cần lưu/ truyền trong khi vẫn giữ chất lượng theo yêu cầu."
+  },
+  {
+    "id": "XLA1-13",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Khối nào dưới đây KHÔNG phải là thành phần điển hình trong pipeline xử lý ảnh số?",
+    "choices": [
+      "Image Acquisition",
+      "Morphological Processing",
+      "Object Recognition",
+      "Biến đổi Fourier của tín hiệu âm thanh"
+    ],
+    "answer": 3,
+    "explanation": "Pipeline xử lý ảnh gồm các khối liên quan trực tiếp đến ảnh; 'tín hiệu âm thanh' không thuộc chuỗi xử lý ảnh trong slide."
+  },
+  {
+    "id": "XLA1-14",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Ứng dụng nào sau đây thuộc nhóm 'law enforcement' trong slide ví dụ?",
+    "choices": [
+      "Chụp CT",
+      "Nhận dạng biển số xe",
+      "Kính hiển vi điện tử",
+      "Quan sát vũ trụ tia X"
+    ],
+    "answer": 1,
+    "explanation": "Slide nêu ví dụ thi hành luật: nhận dạng biển số (thu phí/tốc độ), nhận dạng vân tay..."
+  },
+  {
+    "id": "XLA1-15",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Hệ Bartlane (thập niên 1920) gắn với sự kiện nào?",
+    "choices": [
+      "Chụp ảnh màu đầu tiên",
+      "Truyền ảnh qua cáp để in báo",
+      "Phát minh JPEG",
+      "Ra đời camera số"
+    ],
+    "answer": 1,
+    "explanation": "Trong lịch sử xử lý ảnh: Bartlane giúp truyền ảnh qua cáp để phục vụ in báo."
+  },
+  {
+    "id": "XLA1-16",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Sự kiện năm 1964 liên quan đến xử lý ảnh trong chương lịch sử là gì?",
+    "choices": [
+      "Xử lý ảnh mặt trăng từ tàu Ranger 7",
+      "Ra đời chuẩn PNG",
+      "Phát minh mạng Kohonen",
+      "Ra đời máy in laser"
+    ],
+    "answer": 0,
+    "explanation": "Slide nêu 1964: dùng máy tính cải thiện ảnh mặt trăng từ Ranger 7 (động lực từ cuộc đua không gian)."
+  },
+  {
+    "id": "XLA1-17",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Giải Nobel năm 1979 trong phần lịch sử gắn với lĩnh vực nào?",
+    "choices": [
+      "Mã hóa Huffman",
+      "Chụp cắt lớp CT (CAT scans)",
+      "Phát hiện biên Canny",
+      "Mạng Hopfield"
+    ],
+    "answer": 1,
+    "explanation": "Slide nêu Nobel 1979 liên quan phát minh CT (CAT scan) trong ứng dụng y tế."
+  },
+  {
+    "id": "XLA1-18",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phát biểu nào đúng về 'image enhancement' theo góc nhìn chương nhập môn?",
+    "choices": [
+      "Là bước luôn làm giảm nhiễu theo mô hình xác suất",
+      "Là bước làm ảnh dễ quan sát hơn (mang tính chủ quan)",
+      "Luôn cho kết quả duy nhất",
+      "Chỉ áp dụng cho ảnh nhị phân"
+    ],
+    "answer": 1,
+    "explanation": "Enhancement thường nhằm làm ảnh 'đẹp/dễ thấy' hơn cho người xem; nhiều khi chủ quan, không phải tái tạo ảnh gốc như restoration."
+  },
+  {
+    "id": "XLA1-19",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Một ví dụ điển hình của xử lý ảnh mức cao là gì?",
+    "choices": [
+      "Lọc trung bình 3×3",
+      "Cân bằng histogram",
+      "Hiểu cảnh giao thông (ví dụ: phát hiện tai nạn từ đặc trưng)",
+      "Chuyển ảnh RGB sang CMY"
+    ],
+    "answer": 2,
+    "explanation": "Mức cao thường liên quan 'hiểu' cảnh/ý nghĩa từ các thuộc tính đã trích xuất."
+  },
+  {
+    "id": "XLA1-20",
+    "chapter": "XLA1",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong pipeline, 'Image Restoration' thường được hiểu là gì?",
+    "choices": [
+      "Tô màu lại ảnh bằng tay",
+      "Khôi phục ảnh dựa trên mô hình suy giảm/nhiễu (mục tiêu tái tạo ảnh gốc hơn)",
+      "Tăng độ bão hòa màu cho đẹp",
+      "Chỉ dùng để nén ảnh"
+    ],
+    "answer": 1,
+    "explanation": "Khôi phục ảnh (restoration) hướng tới tái tạo ảnh dựa trên mô hình suy giảm và nhiễu, mang tính 'có mục đích' hơn so với enhancement."
+  },
+  {
+    "id": "XLA2-01",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Hệ thống thị giác của người (theo slide) gồm 3 thành phần chính nào?",
+    "choices": [
+      "Mắt – Da – Não",
+      "Mắt – Thần kinh thị giác – Não",
+      "Tai – Thần kinh – Não",
+      "Mắt – Tim – Não"
+    ],
+    "answer": 1,
+    "explanation": "Slide mô tả: mắt thu nhận ảnh, thần kinh thị giác truyền tín hiệu, não xử lý."
+  },
+  {
+    "id": "XLA2-02",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Bộ phận nào điều khiển lượng ánh sáng đi vào mắt và có đường kính thay đổi khoảng 2–8 mm?",
+    "choices": [
+      "Giác mạc",
+      "Võng mạc",
+      "Đồng tử (pupil)",
+      "Hoàng điểm (fovea)"
+    ],
+    "answer": 2,
+    "explanation": "Đồng tử điều chỉnh lượng ánh sáng vào mắt; slide nêu khoảng 2–8 mm."
+  },
+  {
+    "id": "XLA2-03",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Bộ phận nào là 'màng tạo ảnh' trong mắt, nơi chứa tế bào cảm quang?",
+    "choices": [
+      "Thủy tinh thể",
+      "Võng mạc (retina)",
+      "Mống mắt",
+      "Màng cứng"
+    ],
+    "answer": 1,
+    "explanation": "Võng mạc là bề mặt nhận ảnh, chứa rods & cones."
+  },
+  {
+    "id": "XLA2-04",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Cặp tế bào cảm quang nào đúng theo chức năng?",
+    "choices": [
+      "Rods: màu sắc; Cones: nhìn đêm",
+      "Rods: nhạy ánh sáng yếu; Cones: màu sắc và chi tiết",
+      "Rods: tạo 3 kênh RGB; Cones: đo khoảng cách",
+      "Cả hai chỉ cảm nhận màu"
+    ],
+    "answer": 1,
+    "explanation": "Rods nhạy trong điều kiện sáng yếu; cones tập trung ở fovea để cảm nhận màu và chi tiết."
+  },
+  {
+    "id": "XLA2-05",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Số lượng tế bào hình nón (cones) và hình que (rods) trong võng mạc (theo slide) xấp xỉ là:",
+    "choices": [
+      "Cones 75–150 triệu; Rods 6–7 triệu",
+      "Cones 6–7 triệu; Rods 75–150 triệu",
+      "Cones 1–2 triệu; Rods 10–20 triệu",
+      "Cones 100–200 triệu; Rods 6–7 triệu"
+    ],
+    "answer": 1,
+    "explanation": "Slide nêu cones khoảng 6–7 triệu; rods khoảng 75–150 triệu."
+  },
+  {
+    "id": "XLA2-06",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Vì sao khi tập trung nhìn một đối tượng, ta thường nhìn thẳng vào nó?",
+    "choices": [
+      "Vì đồng tử chỉ mở theo 1 hướng",
+      "Vì vùng hoàng điểm (fovea) có mật độ cones cao → thấy chi tiết tốt nhất",
+      "Vì rods chỉ hoạt động khi nhìn thẳng",
+      "Vì mắt có 2 tiêu cự"
+    ],
+    "answer": 1,
+    "explanation": "Fovea là vùng nhìn rõ nhất vì cones tập trung nhiều."
+  },
+  {
+    "id": "XLA2-07",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Hiện tượng 'điểm mù' xảy ra chủ yếu vì:",
+    "choices": [
+      "Vùng đó không có ánh sáng chiếu tới",
+      "Vùng đó không có tế bào cảm quang do dây thần kinh thị giác đi ra",
+      "Vùng đó toàn cones",
+      "Vùng đó toàn rods"
+    ],
+    "answer": 1,
+    "explanation": "Điểm mù nằm tại nơi dây thần kinh thị giác rời võng mạc nên không có photoreceptors."
+  },
+  {
+    "id": "XLA2-08",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Dải độ rọi (illuminance) mà mắt có thể cảm nhận (theo slide) xấp xỉ là:",
+    "choices": [
+      "10⁻¹² đến 10⁻² Lux",
+      "10⁻⁶ đến 10⁴ Lux",
+      "10⁰ đến 10² Lux",
+      "10² đến 10⁶ Lux"
+    ],
+    "answer": 1,
+    "explanation": "Slide nêu mắt có thể cảm nhận khoảng 10^-6 đến 10^4 Lux."
+  },
+  {
+    "id": "XLA2-09",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, quan hệ giữa độ sáng cảm nhận (brightness) và cường độ vật lý thường có dạng:",
+    "choices": [
+      "Tuyến tính",
+      "Hàm log",
+      "Hàm sin",
+      "Hàm bậc 3"
+    ],
+    "answer": 1,
+    "explanation": "Slide cho biết độ sáng chủ quan liên hệ theo hàm log với cường độ."
+  },
+  {
+    "id": "XLA2-10",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Tỷ lệ Weber được định nghĩa là:",
+    "choices": [
+      "I/ΔIc",
+      "ΔIc/I",
+      "I*ΔIc",
+      "ΔIc + I"
+    ],
+    "answer": 1,
+    "explanation": "Weber ratio = ΔIc / I; Weber nhỏ → phân biệt tốt."
+  },
+  {
+    "id": "XLA2-11",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Công thức liên hệ giữa tốc độ ánh sáng c, bước sóng λ và tần số f là:",
+    "choices": [
+      "c = λ + f",
+      "c = λ / f",
+      "c = λ f",
+      "c = f / λ"
+    ],
+    "answer": 2,
+    "explanation": "Theo phổ điện từ: c = λ f."
+  },
+  {
+    "id": "XLA2-12",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Năng lượng photon được cho bởi công thức nào?",
+    "choices": [
+      "E = h f",
+      "E = h / f",
+      "E = c f",
+      "E = λ f"
+    ],
+    "answer": 0,
+    "explanation": "Slide nêu E = h f."
+  },
+  {
+    "id": "XLA2-13",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Khái niệm nào sau đây mang tính 'cảm nhận chủ quan của người quan sát'?",
+    "choices": [
+      "Radiance (W)",
+      "Luminance",
+      "Brightness",
+      "Bước sóng"
+    ],
+    "answer": 2,
+    "explanation": "Brightness là cảm nhận chủ quan; radiance là công suất bức xạ."
+  },
+  {
+    "id": "XLA2-14",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong biểu diễn ảnh số, cách biểu diễn thuận tiện cho xử lý tính toán nhất là:",
+    "choices": [
+      "Ảnh như bề mặt 3D",
+      "Ảnh dạng ma trận (matrix)",
+      "Ảnh như file JPEG",
+      "Ảnh như biểu đồ histogram"
+    ],
+    "answer": 1,
+    "explanation": "Ảnh số thường biểu diễn dưới dạng ma trận các mức xám/màu."
+  },
+  {
+    "id": "XLA2-15",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Lấy mẫu (sampling) và lượng tử hóa (quantization) khác nhau thế nào?",
+    "choices": [
+      "Sampling rời rạc hóa không gian; quantization rời rạc hóa mức cường độ",
+      "Sampling rời rạc hóa mức cường độ; quantization rời rạc hóa không gian",
+      "Cả hai giống hệt nhau",
+      "Chỉ áp dụng cho ảnh màu"
+    ],
+    "answer": 0,
+    "explanation": "Sampling chọn số điểm theo không gian; quantization biến mức liên tục thành mức rời rạc."
+  },
+  {
+    "id": "XLA2-16",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Độ phân giải không gian (spatial resolution) thường liên quan trực tiếp đến:",
+    "choices": [
+      "Số lượng pixel theo chiều rộng × chiều cao",
+      "Số bit/pixel",
+      "Tần số lấy mẫu âm thanh",
+      "Số lượng màu trong bảng màu GIF"
+    ],
+    "answer": 0,
+    "explanation": "Spatial resolution phản ánh số lượng pixel (W×H), tổng pixel hoặc PPI."
+  },
+  {
+    "id": "XLA2-17",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "PPI và DPI khác nhau chủ yếu ở điểm nào?",
+    "choices": [
+      "PPI là mật độ điểm ảnh; DPI là mật độ chấm mực của máy in",
+      "PPI chỉ dùng cho máy in; DPI chỉ dùng cho màn hình",
+      "PPI luôn bằng DPI",
+      "DPI là số mức xám; PPI là số mức màu"
+    ],
+    "answer": 0,
+    "explanation": "Slide nhấn mạnh PPI (pixel/inch) khác DPI (dots/inch) của máy in."
+  },
+  {
+    "id": "XLA2-18",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Độ phân giải mức cường độ (intensity resolution) 8-bit tương ứng với số mức xám là:",
+    "choices": [
+      "8 mức",
+      "128 mức",
+      "256 mức",
+      "1024 mức"
+    ],
+    "answer": 2,
+    "explanation": "8 bit → 2^8 = 256 mức xám."
+  },
+  {
+    "id": "XLA2-19",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nếu cùng một ảnh 1400×993 được in ra kích thước lớn hơn (inch tăng), thường xảy ra điều gì?",
+    "choices": [
+      "PPI tăng → nét hơn",
+      "PPI giảm → dễ vỡ hạt hơn",
+      "Không đổi vì pixel giữ nguyên",
+      "Tự động chuyển sang vector"
+    ],
+    "answer": 1,
+    "explanation": "In lớn hơn với cùng số pixel → PPI giảm, chất lượng giảm."
+  },
+  {
+    "id": "XLA2-20",
+    "chapter": "XLA2",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nhận định 'bao nhiêu độ phân giải là đủ' phụ thuộc chủ yếu vào:",
+    "choices": [
+      "Chỉ phụ thuộc loại file (JPG/PNG)",
+      "Nội dung ảnh và mục tiêu ứng dụng",
+      "Chỉ phụ thuộc số bit/pixel",
+      "Chỉ phụ thuộc hệ màu"
+    ],
+    "answer": 1,
+    "explanation": "Slide nêu: độ phân giải đủ hay không phụ thuộc nhiệm vụ (ví dụ đếm xe vs đọc biển số)."
+  },
+  {
+    "id": "XLA3-01",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, 'tăng cường ảnh' (image enhancement) là gì?",
+    "choices": [
+      "Quá trình làm ảnh hữu ích hơn, nổi bật chi tiết quan tâm hoặc giảm nhiễu",
+      "Quá trình luôn tái tạo ảnh gốc chính xác",
+      "Quá trình chỉ đổi định dạng ảnh",
+      "Quá trình chỉ dành cho ảnh màu"
+    ],
+    "answer": 0,
+    "explanation": "Enhancement nhằm làm nổi bật chi tiết cần quan tâm, loại nhiễu, hoặc làm ảnh hấp dẫn hơn về mặt trực quan."
+  },
+  {
+    "id": "XLA3-02",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Các kỹ thuật tăng cường ảnh thường được chia thành 2 miền chính nào?",
+    "choices": [
+      "Miền không gian và miền tần số",
+      "Miền thời gian và miền xác suất",
+      "Miền RGB và miền CMYK",
+      "Miền ma trận và miền vector"
+    ],
+    "answer": 0,
+    "explanation": "Slide nêu tăng cường ảnh có thể chia theo miền không gian (spatial) và miền tần số (frequency)."
+  },
+  {
+    "id": "XLA3-03",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Toán tử xử lý điểm ảnh (point processing) thường có dạng tổng quát:",
+    "choices": [
+      "s = T(r)",
+      "r = T(x,y)",
+      "s = T(x,y,z)",
+      "T = s - r"
+    ],
+    "answer": 0,
+    "explanation": "Point processing biến đổi mức xám: s = T(r), với r là mức xám đầu vào."
+  },
+  {
+    "id": "XLA3-04",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Biến đổi âm bản (negative) trên ảnh xám chuẩn hóa [0,1] có dạng:",
+    "choices": [
+      "s = r",
+      "s = 1 - r",
+      "s = r^2",
+      "s = log(1+r)"
+    ],
+    "answer": 1,
+    "explanation": "Âm bản đảo mức xám: s = 1 - r (tương đương (L-1)-r nếu dùng thang 0..L-1)."
+  },
+  {
+    "id": "XLA3-05",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Mục đích chính của phân ngưỡng (thresholding) là:",
+    "choices": [
+      "Làm mịn ảnh",
+      "Làm nổi bật đối tượng quan tâm trên nền",
+      "Nén ảnh",
+      "Đổi hệ màu"
+    ],
+    "answer": 1,
+    "explanation": "Thresholding thường dùng để tách/nhấn đối tượng trên nền bằng cách so sánh với ngưỡng T."
+  },
+  {
+    "id": "XLA3-06",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Công thức phân ngưỡng nhị phân điển hình là:",
+    "choices": [
+      "g(x,y)=1 nếu f(x,y)>T, ngược lại 0",
+      "g(x,y)=f(x,y)+T",
+      "g(x,y)=T/f(x,y)",
+      "g(x,y)=log(f(x,y))"
+    ],
+    "answer": 0,
+    "explanation": "Trong thresholding, pixel được gán 1 nếu vượt ngưỡng, ngược lại 0."
+  },
+  {
+    "id": "XLA3-07",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Biến đổi logarith tổng quát thường được viết là:",
+    "choices": [
+      "s = c * log(1 + r)",
+      "s = c * r^γ",
+      "s = c * exp(r)",
+      "s = (max+min)/2"
+    ],
+    "answer": 0,
+    "explanation": "Slide: s = c*log(1+r). Log thường dùng để làm rõ chi tiết ở vùng tối."
+  },
+  {
+    "id": "XLA3-08",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Biến đổi hàm mũ (power-law / gamma) có dạng:",
+    "choices": [
+      "s = c * r^γ",
+      "s = c * log(1+r)",
+      "s = c * (1-r)",
+      "s = c * sin(r)"
+    ],
+    "answer": 0,
+    "explanation": "Slide nêu: s = c * r^γ."
+  },
+  {
+    "id": "XLA3-09",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Với ảnh chuẩn hóa r∈[0,1], nếu dùng gamma γ<1 trong s=r^γ (c=1), ảnh thường:",
+    "choices": [
+      "Tối hơn",
+      "Sáng hơn (đẩy sáng vùng tối)",
+      "Không đổi",
+      "Bị nhị phân hóa"
+    ],
+    "answer": 1,
+    "explanation": "Với γ<1, r^γ > r (trừ r=0,1) nên ảnh sáng hơn, đặc biệt vùng tối được nâng."
+  },
+  {
+    "id": "XLA3-10",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Histogram (lược đồ mức xám) mô tả gì?",
+    "choices": [
+      "Quan hệ giữa pixel và thời gian",
+      "Phân bố tần suất/xác suất của các mức xám trong ảnh",
+      "Chỉ biên của ảnh",
+      "Ma trận DCT của ảnh"
+    ],
+    "answer": 1,
+    "explanation": "Histogram là phân bố mức xám: đếm/tần suất xuất hiện của từng mức xám."
+  },
+  {
+    "id": "XLA3-11",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Ảnh có độ tương phản cao thường có histogram như thế nào?",
+    "choices": [
+      "Tập trung vào một vùng hẹp",
+      "Phân bố trải rộng và khá đồng đều trên dải mức xám",
+      "Chỉ có 2 cột",
+      "Luôn có dạng Gaussian"
+    ],
+    "answer": 1,
+    "explanation": "Slide minh họa: ảnh tương phản cao thường có histogram trải rộng, phân bố đều hơn."
+  },
+  {
+    "id": "XLA3-12",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Cân bằng histogram (histogram equalization) nhằm mục đích:",
+    "choices": [
+      "Làm histogram đầu ra phân bố 'đều' hơn để tăng tương phản",
+      "Làm ảnh tối đi",
+      "Tăng số pixel của ảnh",
+      "Chuyển ảnh sang CMYK"
+    ],
+    "answer": 0,
+    "explanation": "Histogram equalization tìm biến đổi s=T(r) để tăng tương phản (phân bố mức xám cân bằng hơn)."
+  },
+  {
+    "id": "XLA3-13",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Toán tử láng giềng (neighborhood processing) khác point processing ở điểm:",
+    "choices": [
+      "Chỉ áp dụng cho ảnh màu",
+      "Giá trị pixel đầu ra phụ thuộc các pixel xung quanh",
+      "Luôn làm ảnh nhị phân",
+      "Không dùng kernel"
+    ],
+    "answer": 1,
+    "explanation": "Láng giềng: mỗi pixel sau xử lý phụ thuộc vùng lân cận (kernel)."
+  },
+  {
+    "id": "XLA3-14",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Khi tăng kích thước cửa sổ lọc trung bình (mean filter), hiện tượng thường thấy là:",
+    "choices": [
+      "Ảnh sắc nét hơn",
+      "Chi tiết nhỏ dần biến mất, ảnh mờ hơn",
+      "Ảnh chuyển sang âm bản",
+      "Ảnh có nhiều nhiễu muối tiêu hơn"
+    ],
+    "answer": 1,
+    "explanation": "Slide ví dụ làm mịn: kernel càng lớn → làm trơn mạnh → mất chi tiết."
+  },
+  {
+    "id": "XLA3-15",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Bộ lọc trung vị (median filter) thường hiệu quả nhất với loại nhiễu nào?",
+    "choices": [
+      "Nhiễu Gaussian",
+      "Nhiễu muối tiêu (salt & pepper)",
+      "Nhiễu tuần hoàn",
+      "Nhiễu Rayleigh"
+    ],
+    "answer": 1,
+    "explanation": "Median filter rất phù hợp với nhiễu xung (impulse/salt&pepper) và ít làm mờ biên."
+  },
+  {
+    "id": "XLA3-16",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Bộ lọc Max và Min: phát biểu nào đúng theo slide?",
+    "choices": [
+      "Max tốt cho nhiễu muối; Min tốt cho nhiễu tiêu",
+      "Max tốt cho nhiễu tiêu; Min tốt cho nhiễu muối",
+      "Cả hai chỉ dùng cho Gaussian",
+      "Cả hai giống nhau"
+    ],
+    "answer": 1,
+    "explanation": "Slide: Max hiệu quả với nhiễu tiêu (pepper); Min hiệu quả với nhiễu muối (salt)."
+  },
+  {
+    "id": "XLA3-17",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Midpoint filter trong một lân cận thường được tính theo:",
+    "choices": [
+      "Trung bình cộng tất cả điểm",
+      "(max + min)/2",
+      "median",
+      "log(1+r)"
+    ],
+    "answer": 1,
+    "explanation": "Slide: midpoint filter lấy trung bình của giá trị lớn nhất và nhỏ nhất trong vùng lân cận."
+  },
+  {
+    "id": "XLA3-18",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, midpoint filter thường hiệu quả với:",
+    "choices": [
+      "Nhiễu Gaussian và nhiễu Uniform",
+      "Chỉ nhiễu muối tiêu",
+      "Chỉ nhiễu tuần hoàn",
+      "Không hiệu quả với bất kỳ nhiễu nào"
+    ],
+    "answer": 0,
+    "explanation": "Slide ghi: midpoint filter hiệu quả với nhiễu Gaussian và Uniform."
+  },
+  {
+    "id": "XLA3-19",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Khôi phục ảnh (image restoration) khác tăng cường ảnh (enhancement) chủ yếu ở điểm:",
+    "choices": [
+      "Restoration dựa trên mô hình suy giảm/nhiễu và mục tiêu tái tạo; enhancement thiên về làm ảnh 'hữu ích/đẹp' hơn",
+      "Restoration chỉ dùng cho ảnh màu",
+      "Enhancement luôn cho kết quả duy nhất",
+      "Restoration luôn đơn giản hơn enhancement"
+    ],
+    "answer": 0,
+    "explanation": "Slide: restoration 'có mục đích hơn', cố gắng đảo quá trình suy giảm; enhancement thường chủ quan."
+  },
+  {
+    "id": "XLA3-20",
+    "chapter": "XLA3",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nhiễu tuần hoàn (periodic noise) trong ảnh thường xuất hiện do nguyên nhân nào và hay xử lý hiệu quả bằng miền nào?",
+    "choices": [
+      "Do lỗi lấy mẫu; xử lý tốt nhất bằng median filter",
+      "Do can nhiễu điện/điện tử; xử lý hiệu quả bằng kỹ thuật miền tần số",
+      "Do thiếu sáng; xử lý tốt nhất bằng âm bản",
+      "Do nén JPEG; xử lý tốt nhất bằng tăng kích thước ảnh"
+    ],
+    "answer": 1,
+    "explanation": "Slide nêu nhiễu tuần hoàn thường do can nhiễu điện/điện tử và các kỹ thuật miền tần số thường hiệu quả để loại bỏ."
+  },
+  {
+    "id": "XLA4-01",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Ảnh bitmap (raster) được biểu diễn chủ yếu bằng:",
+    "choices": [
+      "Các đường cong và phương trình hình học",
+      "Lưới điểm ảnh (pixels)",
+      "Danh sách tam giác 3D",
+      "Từ điển ký tự"
+    ],
+    "answer": 1,
+    "explanation": "Bitmap/raster lưu ảnh dưới dạng lưới pixel."
+  },
+  {
+    "id": "XLA4-02",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nhận định nào đúng về ảnh bitmap?",
+    "choices": [
+      "Phóng to vô hạn mà không vỡ hình",
+      "Càng nhiều pixel thì chi tiết càng sắc nét",
+      "Không lưu được ảnh chụp",
+      "Chỉ dùng cho bản đồ"
+    ],
+    "answer": 1,
+    "explanation": "Slide: bitmap giống 'khảm' pixel; càng nhiều pixel → càng chi tiết."
+  },
+  {
+    "id": "XLA4-03",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Đồ họa vector (vector graphics) mô tả ảnh bằng:",
+    "choices": [
+      "Giá trị DCT của khối 8×8",
+      "Các đối tượng hình học/đường cong và tham số",
+      "Mảng 2D mức xám",
+      "Chỉ 256 màu cố định"
+    ],
+    "answer": 1,
+    "explanation": "Vector lưu dưới dạng mô tả hình học nên co giãn không làm mất chất lượng."
+  },
+  {
+    "id": "XLA4-04",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Ưu điểm nổi bật của đồ họa vector so với bitmap là:",
+    "choices": [
+      "Nén tốt hơn JPG cho ảnh chụp",
+      "Phóng to/thu nhỏ không làm giảm chất lượng",
+      "Chỉ dùng cho ảnh màu",
+      "Luôn nhỏ hơn mọi bitmap"
+    ],
+    "answer": 1,
+    "explanation": "Vector có thể scale mà không vỡ hình."
+  },
+  {
+    "id": "XLA4-05",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Định dạng file nào thường thuộc nhóm vector theo slide?",
+    "choices": [
+      "SVG",
+      "JPG",
+      "PNG",
+      "GIF"
+    ],
+    "answer": 0,
+    "explanation": "Slide liệt kê vector formats như EPS, AI, SVG, DXF, DWG..."
+  },
+  {
+    "id": "XLA4-06",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Định dạng nào sau đây là bitmap/raster phổ biến?",
+    "choices": [
+      "AI",
+      "SVG",
+      "JPEG",
+      "DWG"
+    ],
+    "answer": 2,
+    "explanation": "JPEG là định dạng ảnh raster/bitmap phổ biến."
+  },
+  {
+    "id": "XLA4-07",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nén không tổn thất (lossless) có nghĩa là:",
+    "choices": [
+      "Không thể khôi phục dữ liệu gốc sau giải nén",
+      "Giải nén thu lại đúng dữ liệu ban đầu",
+      "Chỉ áp dụng cho ảnh đen trắng",
+      "Luôn cho tỷ lệ nén cao hơn lossy"
+    ],
+    "answer": 1,
+    "explanation": "Lossless: giải nén phục hồi chính xác dữ liệu gốc."
+  },
+  {
+    "id": "XLA4-08",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nén có tổn thất (lossy) thường dựa trên ý tưởng rằng:",
+    "choices": [
+      "Mắt người không phân biệt mọi thay đổi nhỏ của màu/độ sáng",
+      "Máy tính không thể lưu ảnh màu",
+      "Ảnh không có nhiễu",
+      "Luôn nén bằng Huffman"
+    ],
+    "answer": 0,
+    "explanation": "Slide: lossy loại bỏ thông tin khó nhận ra (thay đổi nhỏ) để giảm dung lượng."
+  },
+  {
+    "id": "XLA4-09",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, TIFF thường là định dạng:",
+    "choices": [
+      "Luôn có tổn thất mạnh",
+      "Không tổn thất và hay có dung lượng lớn",
+      "Chỉ dùng cho animation",
+      "Chỉ lưu tối đa 256 màu"
+    ],
+    "answer": 1,
+    "explanation": "TIFF là lossless, thường dung lượng lớn; đôi khi có LZW."
+  },
+  {
+    "id": "XLA4-10",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "JPG thường được dùng nhiều cho ảnh chụp vì:",
+    "choices": [
+      "Luôn lossless",
+      "Có thể đạt cân bằng tốt giữa kích thước file và chất lượng",
+      "Chỉ lưu 1-bit",
+      "Chỉ dùng cho in ấn"
+    ],
+    "answer": 1,
+    "explanation": "Slide: JPG phổ biến với camera/web nhờ trade-off kích thước vs chất lượng."
+  },
+  {
+    "id": "XLA4-11",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "GIF có giới hạn bảng màu theo slide là:",
+    "choices": [
+      "16 màu",
+      "256 màu",
+      "1024 màu",
+      "16 triệu màu không giới hạn"
+    ],
+    "answer": 1,
+    "explanation": "Slide: GIF dùng bảng màu tối đa 256 màu trong 16 triệu màu."
+  },
+  {
+    "id": "XLA4-12",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "GIF đạt nén bằng cách nào (theo slide)?",
+    "choices": [
+      "Chia ảnh thành khối 8×8 và DCT",
+      "Giảm số màu và dùng thuật toán xấp xỉ màu theo bảng 256 màu",
+      "Luôn dùng mã Huffman cho mọi ảnh",
+      "Chỉ bỏ kênh alpha"
+    ],
+    "answer": 1,
+    "explanation": "Slide: GIF nén bằng giảm số màu và ánh xạ về bảng màu giới hạn."
+  },
+  {
+    "id": "XLA4-13",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "PNG theo slide là định dạng:",
+    "choices": [
+      "Có tổn thất mạnh",
+      "Không tổn thất",
+      "Chỉ dùng cho ảnh nhị phân",
+      "Chỉ dùng cho vector"
+    ],
+    "answer": 1,
+    "explanation": "Slide: PNG là định dạng lossless."
+  },
+  {
+    "id": "XLA4-14",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Kết luận đúng theo slide về PNG so với GIF/JPG là:",
+    "choices": [
+      "PNG có thể thay thế GIF trong nhiều trường hợp nhưng không thay thế được JPG",
+      "PNG thay thế được mọi định dạng",
+      "GIF luôn tốt hơn PNG",
+      "JPG luôn lossless"
+    ],
+    "answer": 0,
+    "explanation": "Slide: PNG có thể thay GIF; nhưng không thay JPG vì JPG nén ảnh chụp tốt hơn."
+  },
+  {
+    "id": "XLA4-15",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Hệ màu RGB là mô hình màu:",
+    "choices": [
+      "Màu trừ (subtractive)",
+      "Màu cộng (additive)",
+      "Màu theo bước sóng",
+      "Màu theo in lưới"
+    ],
+    "answer": 1,
+    "explanation": "RGB là mô hình màu cộng: cộng ánh sáng."
+  },
+  {
+    "id": "XLA4-16",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong mô hình RGB, khi R=G=B=0 thì màu nhận được là:",
+    "choices": [
+      "Trắng",
+      "Đen",
+      "Xám 50%",
+      "Vàng"
+    ],
+    "answer": 1,
+    "explanation": "Không có ánh sáng → đen."
+  },
+  {
+    "id": "XLA4-17",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Hệ màu CMY (hoặc CMYK) thường dùng trong:",
+    "choices": [
+      "Hiển thị màn hình",
+      "In ấn (dùng mực)",
+      "Camera số raw",
+      "Ảnh y tế CT"
+    ],
+    "answer": 1,
+    "explanation": "CMY/CMYK là mô hình màu trừ, phù hợp in ấn."
+  },
+  {
+    "id": "XLA4-18",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Chuyển đổi RGB→CMY (giả sử các kênh đã chuẩn hóa 0..1) được tính bởi:",
+    "choices": [
+      "C=R, M=G, Y=B",
+      "C=1-R, M=1-G, Y=1-B",
+      "C=R+G, M=G+B, Y=B+R",
+      "C=R*G, M=G*B, Y=B*R"
+    ],
+    "answer": 1,
+    "explanation": "Slide: Cyan = 1 - Red; tương tự M=1-G, Y=1-B."
+  },
+  {
+    "id": "XLA4-19",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "HSV là viết tắt của:",
+    "choices": [
+      "Hue – Saturation – Value",
+      "High – Sharp – Vector",
+      "Histogram – Scale – Variance",
+      "Huffman – Symbol – Variable"
+    ],
+    "answer": 0,
+    "explanation": "HSV gồm Hue (độ màu), Saturation (độ bão hòa), Value (độ sáng)."
+  },
+  {
+    "id": "XLA4-20",
+    "chapter": "XLA4",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Khuếch tán lỗi (error diffusion) trong in ảnh/halftoning có ý tưởng chính là:",
+    "choices": [
+      "Chọn ngẫu nhiên màu",
+      "Phân tán sai số lượng tử hóa sang các pixel lân cận",
+      "Luôn dùng bảng màu 256",
+      "Chỉ dùng cho ảnh nhị phân"
+    ],
+    "answer": 1,
+    "explanation": "Slide: error diffusion giảm sai lệch bằng cách lan truyền lỗi sang điểm ảnh xung quanh."
+  },
+  {
+    "id": "XLA5-01",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, các loại biên thường gặp dựa vào dạng thay đổi cường độ là:",
+    "choices": [
+      "Step edge, Ramp edge, Roof edge",
+      "RGB edge, CMY edge, HSV edge",
+      "Gaussian edge, Uniform edge, Rayleigh edge",
+      "DC edge, AC edge, Zigzag edge"
+    ],
+    "answer": 0,
+    "explanation": "Slide liệt kê các loại biên: step, ramp, roof."
+  },
+  {
+    "id": "XLA5-02",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Step edge (biên bậc thang) đặc trưng bởi:",
+    "choices": [
+      "Cường độ thay đổi từ từ trên một vùng rộng",
+      "Cường độ thay đổi đột ngột tại ranh giới",
+      "Cường độ dao động tuần hoàn",
+      "Không có thay đổi cường độ"
+    ],
+    "answer": 1,
+    "explanation": "Step edge: đổi mức xám 'gắt' tại biên."
+  },
+  {
+    "id": "XLA5-03",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Gradient của ảnh f(x,y) tại (x,y) cho biết:",
+    "choices": [
+      "Mức xám tuyệt đối của điểm ảnh",
+      "Hướng và độ lớn biến thiên cường độ (tốc độ thay đổi cực đại)",
+      "Kích thước ảnh",
+      "Số mức xám L"
+    ],
+    "answer": 1,
+    "explanation": "Gradient biểu diễn hướng/độ lớn thay đổi cường độ; độ lớn lớn → khả năng là biên."
+  },
+  {
+    "id": "XLA5-04",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Một xấp xỉ độ lớn gradient thường dùng trong slide là:",
+    "choices": [
+      "|G| = Gx * Gy",
+      "|G| = |Gx| + |Gy|",
+      "|G| = Gx + Gy",
+      "|G| = log(Gx+Gy)"
+    ],
+    "answer": 1,
+    "explanation": "Slide dùng xấp xỉ |G| = |Gx| + |Gy| (nhanh hơn căn bậc hai)."
+  },
+  {
+    "id": "XLA5-05",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Toán tử Roberts dùng mặt nạ có kích thước:",
+    "choices": [
+      "1×2",
+      "2×2",
+      "3×3",
+      "5×5"
+    ],
+    "answer": 1,
+    "explanation": "Roberts operator là xấp xỉ gradient dựa trên lân cận 2×2."
+  },
+  {
+    "id": "XLA5-06",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Toán tử Prewitt và Sobel thường dùng mặt nạ:",
+    "choices": [
+      "2×2",
+      "3×3",
+      "8×8",
+      "1×64"
+    ],
+    "answer": 1,
+    "explanation": "Prewitt/Sobel là các toán tử gradient dùng kernel 3×3."
+  },
+  {
+    "id": "XLA5-07",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, sự khác nhau cơ bản khi viết mặt nạ Prewitt và Sobel thường thể hiện qua hằng số c:",
+    "choices": [
+      "Prewitt c=2; Sobel c=1",
+      "Prewitt c=1; Sobel c=2",
+      "Cả hai luôn c=0",
+      "Chỉ Roberts có c"
+    ],
+    "answer": 1,
+    "explanation": "Slide ghi: Prewitt (c=1), Sobel (c=2) ở hàng/ cột giữa để nhấn trọng số gần tâm."
+  },
+  {
+    "id": "XLA5-08",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phát hiện biên bằng đạo hàm bậc 2 thường gắn với toán tử nào?",
+    "choices": [
+      "Median",
+      "Laplacian",
+      "Huffman",
+      "DCT"
+    ],
+    "answer": 1,
+    "explanation": "Đạo hàm bậc 2 trong phát hiện biên thường dùng Laplacian."
+  },
+  {
+    "id": "XLA5-09",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong phương pháp Canny, bước đầu tiên thường là:",
+    "choices": [
+      "Tính DCT",
+      "Làm mịn bằng lọc Gaussian",
+      "Cân bằng histogram",
+      "Nén LZW"
+    ],
+    "answer": 1,
+    "explanation": "Canny bắt đầu bằng smoothing (Gaussian) để giảm nhiễu trước khi tính gradient."
+  },
+  {
+    "id": "XLA5-10",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong Canny, 'non-maximum suppression' dùng để:",
+    "choices": [
+      "Làm ảnh sáng hơn",
+      "Giữ lại pixel có độ lớn gradient cực đại theo hướng gradient (làm mảnh biên)",
+      "Gộp vùng theo miền",
+      "Tăng số lượng pixel biên"
+    ],
+    "answer": 1,
+    "explanation": "Non-maximum suppression loại bỏ các giá trị không phải cực đại để thu biên mảnh."
+  },
+  {
+    "id": "XLA5-11",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong Canny, bước 'double threshold' / hysteresis dùng 2 ngưỡng T1 (cao) và T2 (thấp). Theo slide, thường chọn:",
+    "choices": [
+      "T1 = T2",
+      "T1 = 2*T2",
+      "T2 = 2*T1",
+      "T1 = T2/2"
+    ],
+    "answer": 1,
+    "explanation": "Slide gợi ý chọn T1 cao và T2 thấp, thường T1 = 2*T2."
+  },
+  {
+    "id": "XLA5-12",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Khái niệm phân vùng ảnh (segmentation) là:",
+    "choices": [
+      "Chuyển ảnh sang âm bản",
+      "Chia ảnh thành các vùng (regions) có ý nghĩa",
+      "Nén ảnh để giảm dung lượng",
+      "Biến đổi RGB→HSV"
+    ],
+    "answer": 1,
+    "explanation": "Segmentation: chia ảnh thành các vùng phục vụ phân tích/nhận dạng."
+  },
+  {
+    "id": "XLA5-13",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, đa số thuật toán phân vùng dựa trên 2 hướng chính:",
+    "choices": [
+      "Tăng cường và khôi phục",
+      "Gián đoạn và tương đồng (discontinuity & similarity)",
+      "Lossless và lossy",
+      "RGB và CMYK"
+    ],
+    "answer": 1,
+    "explanation": "Segmentation thường dựa vào discontinuity (biên) hoặc similarity (vùng đồng nhất)."
+  },
+  {
+    "id": "XLA5-14",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phân vùng dựa vào biên (edge-based) chủ yếu khai thác:",
+    "choices": [
+      "Sự thay đổi đột ngột của cường độ",
+      "Sự đồng nhất trong vùng",
+      "Từ điển mã LZW",
+      "Tần số lấy mẫu"
+    ],
+    "answer": 0,
+    "explanation": "Edge-based segmentation dùng discontinuity: các điểm có biến thiên mạnh."
+  },
+  {
+    "id": "XLA5-15",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phân vùng dựa vào miền (region-based) chủ yếu khai thác:",
+    "choices": [
+      "Sự thay đổi đột ngột của cường độ",
+      "Tính đồng nhất/tương đồng trong vùng",
+      "Mã hóa entropy",
+      "Đạo hàm bậc 2"
+    ],
+    "answer": 1,
+    "explanation": "Region-based segmentation dùng similarity: gom các pixel 'giống nhau' thành vùng."
+  },
+  {
+    "id": "XLA5-16",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong mô hình phân vùng, nếu R là toàn bộ ảnh và R1..Rn là các vùng, điều kiện nào sau đây đúng?",
+    "choices": [
+      "Các Ri có thể chồng lấp",
+      "∪Ri = R và Ri không giao nhau",
+      "∑Ri = 0",
+      "Ri phải có cùng kích thước"
+    ],
+    "answer": 1,
+    "explanation": "Điều kiện cơ bản: các vùng phủ hết ảnh và không chồng lấp."
+  },
+  {
+    "id": "XLA5-17",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Thuật toán Otsu chọn ngưỡng toàn cục dựa trên tiêu chí:",
+    "choices": [
+      "Tối thiểu hóa phương sai trong lớp",
+      "Tối đa hóa phương sai giữa các lớp (between-class variance)",
+      "Tối đa hóa số pixel biên",
+      "Tối thiểu hóa số mức xám"
+    ],
+    "answer": 1,
+    "explanation": "Otsu tìm threshold làm tách 2 lớp tốt nhất bằng cách tối đa hóa between-class variance."
+  },
+  {
+    "id": "XLA5-18",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Bước đầu trong thuật toán Otsu (theo slide) là:",
+    "choices": [
+      "Lọc Gaussian",
+      "Tính histogram chuẩn hóa (xác suất mức xám)",
+      "Tính DCT",
+      "Tính ma trận kernel Sobel"
+    ],
+    "answer": 1,
+    "explanation": "Slide mô tả Otsu bắt đầu bằng histogram chuẩn hóa."
+  },
+  {
+    "id": "XLA5-19",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Difference of Gaussian (DoG) thường được dùng để xấp xỉ:",
+    "choices": [
+      "Median filter",
+      "Laplacian of Gaussian (LoG)",
+      "Huffman coding",
+      "Run-length coding"
+    ],
+    "answer": 1,
+    "explanation": "DoG là xấp xỉ LoG và dùng trong phát hiện biên/đặc trưng."
+  },
+  {
+    "id": "XLA5-20",
+    "chapter": "XLA5",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phát biểu nào đúng về mục tiêu phát hiện biên (edge detection)?",
+    "choices": [
+      "Tìm các vùng đồng nhất",
+      "Xác định các điểm/đường có sự thay đổi cường độ lớn",
+      "Giảm số bit lưu trữ",
+      "Chuyển ảnh sang vector"
+    ],
+    "answer": 1,
+    "explanation": "Mục tiêu edge detection: tìm vị trí thay đổi cường độ mạnh (ranh giới đối tượng)."
+  },
+  {
+    "id": "XLA6-01",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Mục đích chính của nén ảnh (image compression) là:",
+    "choices": [
+      "Tăng độ phân giải ảnh",
+      "Giảm không gian lưu trữ và tăng tốc độ truyền",
+      "Tăng số mức xám",
+      "Tìm biên của ảnh"
+    ],
+    "answer": 1,
+    "explanation": "Slide: nén ảnh giảm dung lượng lưu trữ và tăng tốc độ đường truyền."
+  },
+  {
+    "id": "XLA6-02",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide 'Dữ liệu vs. thông tin', dữ liệu (data) là:",
+    "choices": [
+      "Ý nghĩa của ảnh",
+      "Phương tiện dùng để truyền tải thông tin",
+      "Luật quyết định phân lớp",
+      "Chỉ số chất lượng PSNR"
+    ],
+    "answer": 1,
+    "explanation": "Data là phương tiện chứa/thể hiện thông tin; compression loại bớt dư thừa để giữ thông tin."
+  },
+  {
+    "id": "XLA6-03",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Một cách phân loại dư thừa dữ liệu trong nén ảnh theo slide gồm:",
+    "choices": [
+      "Dư thừa mã hóa và dư thừa không gian",
+      "Dư thừa màu và dư thừa biên",
+      "Dư thừa DCT và dư thừa Zigzag",
+      "Dư thừa vector và dư thừa bitmap"
+    ],
+    "answer": 0,
+    "explanation": "Slide nêu: dư thừa mã hóa (coding redundancy) và dư thừa không gian (spatial redundancy)."
+  },
+  {
+    "id": "XLA6-04",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nén không tổn thất (lossless compression) có tính chất:",
+    "choices": [
+      "Giải nén không thể khôi phục chính xác dữ liệu gốc",
+      "Giải nén thu lại đúng dữ liệu ban đầu",
+      "Chỉ áp dụng cho JPEG",
+      "Luôn có tỷ lệ nén cao nhất"
+    ],
+    "answer": 1,
+    "explanation": "Lossless: mã hóa/giải mã là các biến đổi ngược nhau (khôi phục chính xác)."
+  },
+  {
+    "id": "XLA6-05",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Bộ thuật toán nào thuộc nhóm nén không tổn thất theo slide?",
+    "choices": [
+      "RLC, Huffman, LZW",
+      "DCT, Zigzag, Quantization",
+      "Sobel, Prewitt, Roberts",
+      "Erosion, Dilation, Opening"
+    ],
+    "answer": 0,
+    "explanation": "Slide liệt kê lossless: Run-length (RLC), Huffman, LZW."
+  },
+  {
+    "id": "XLA6-06",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Run-length coding (RLC) hiệu quả nhất khi:",
+    "choices": [
+      "Ảnh có nhiều vùng lặp liên tiếp cùng giá trị",
+      "Ảnh có nhiễu Gaussian mạnh",
+      "Ảnh có rất nhiều màu khác nhau ngẫu nhiên",
+      "Ảnh là vector"
+    ],
+    "answer": 0,
+    "explanation": "RLC nén tốt khi có các 'run' dài của cùng ký hiệu/pixel."
+  },
+  {
+    "id": "XLA6-07",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Ý tưởng cốt lõi của mã Huffman là:",
+    "choices": [
+      "Gán mã dài hơn cho ký tự xuất hiện nhiều",
+      "Gán mã ngắn nhất cho ký tự có tần suất cao nhất",
+      "Chỉ dùng mã cố định 8 bit",
+      "Tạo bảng mã ngẫu nhiên"
+    ],
+    "answer": 1,
+    "explanation": "Huffman tạo mã biến độ dài: ký tự xuất hiện nhiều → mã ngắn."
+  },
+  {
+    "id": "XLA6-08",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Một tính chất quan trọng của mã Huffman là:",
+    "choices": [
+      "Không thể giải mã",
+      "Mã tiền tố (prefix-free): không có từ mã nào là tiền tố của từ mã khác",
+      "Luôn cần dictionary như LZW",
+      "Luôn có tổn thất"
+    ],
+    "answer": 1,
+    "explanation": "Huffman code là prefix code nên giải mã được duy nhất."
+  },
+  {
+    "id": "XLA6-09",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nhược điểm được slide nhấn mạnh của mã Huffman là:",
+    "choices": [
+      "Không thể áp dụng cho văn bản",
+      "Cần biết xác suất/tần suất ký tự trước khi mã hóa",
+      "Chỉ dùng cho ảnh nhị phân",
+      "Không nén được dữ liệu"
+    ],
+    "answer": 1,
+    "explanation": "Slide: nhược điểm là phải biết xác suất xuất hiện các ký tự trước."
+  },
+  {
+    "id": "XLA6-10",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "LZW (Lempel–Ziv–Welch) thuộc loại mã hóa:",
+    "choices": [
+      "Dựa trên phép đạo hàm",
+      "Dựa trên từ điển (dictionary-based)",
+      "Dựa trên biến đổi Fourier",
+      "Dựa trên phân ngưỡng"
+    ],
+    "answer": 1,
+    "explanation": "LZW xây dựng và sử dụng từ điển các chuỗi lặp."
+  },
+  {
+    "id": "XLA6-11",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong LZW, bộ mã hóa và giải mã có đặc điểm quan trọng nào?",
+    "choices": [
+      "Dùng hai từ điển khác nhau",
+      "Cùng xây dựng một từ điển theo cùng quy tắc",
+      "Không cần từ điển",
+      "Luôn cần biết xác suất trước"
+    ],
+    "answer": 1,
+    "explanation": "Slide: encoder/decoder cùng xây dựng dictionary nên không cần truyền toàn bộ dictionary."
+  },
+  {
+    "id": "XLA6-12",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong mô hình nén ảnh tổng quát, 'Mapper' có vai trò:",
+    "choices": [
+      "Lượng tử hóa các giá trị",
+      "Biến đổi ảnh đầu vào để giảm dư thừa giữa các pixel",
+      "Gán mã Huffman",
+      "Giải lượng tử hóa"
+    ],
+    "answer": 1,
+    "explanation": "Slide: Mapper biến đổi để giảm dư thừa (decorrelate) trước khi lượng tử/mã hóa."
+  },
+  {
+    "id": "XLA6-13",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong mô hình nén ảnh, 'Quantizer' là bước:",
+    "choices": [
+      "Thay đổi/giảm số mức đầu ra theo tiêu chí chất lượng → gây mất mát nếu lossy",
+      "Tính gradient",
+      "Tính histogram",
+      "Tìm biên"
+    ],
+    "answer": 0,
+    "explanation": "Quantizer ánh xạ giá trị về các mức rời rạc; là nguồn chính của nén có tổn thất."
+  },
+  {
+    "id": "XLA6-14",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong mô hình nén ảnh, 'Symbol encoder' thường làm gì?",
+    "choices": [
+      "Tăng số mức xám",
+      "Gán mã ngắn cho ký tự có tần suất cao (mã hóa entropy)",
+      "Lọc Gaussian",
+      "Chuyển RGB→CMY"
+    ],
+    "answer": 1,
+    "explanation": "Symbol encoder thực hiện mã hóa ký tự/entropy (ví dụ Huffman)."
+  },
+  {
+    "id": "XLA6-15",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Chuẩn nén JPEG (theo slide) thường chia ảnh thành các khối:",
+    "choices": [
+      "4×4",
+      "8×8",
+      "16×16",
+      "32×32"
+    ],
+    "answer": 1,
+    "explanation": "JPEG xử lý theo khối 8×8."
+  },
+  {
+    "id": "XLA6-16",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong JPEG, biến đổi nào được áp dụng cho mỗi khối trước khi lượng tử hóa?",
+    "choices": [
+      "FFT",
+      "DCT",
+      "Sobel",
+      "Median"
+    ],
+    "answer": 1,
+    "explanation": "Slide: JPEG dùng DCT (Discrete Cosine Transform) trên khối 8×8."
+  },
+  {
+    "id": "XLA6-17",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong JPEG, bước nào là nguyên nhân chính tạo ra nén có tổn thất?",
+    "choices": [
+      "Quét zig-zag",
+      "Lượng tử hóa (quantization)",
+      "Mã Huffman",
+      "RLE"
+    ],
+    "answer": 1,
+    "explanation": "Slide: lượng tử hóa là nguyên nhân chính của lossy."
+  },
+  {
+    "id": "XLA6-18",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Mục đích của quét zig-zag trong JPEG là:",
+    "choices": [
+      "Tăng độ phân giải",
+      "Nhóm hệ số tần số thấp ở đầu vector và tần số cao ở cuối",
+      "Tạo histogram đều",
+      "Khử nhiễu muối tiêu"
+    ],
+    "answer": 1,
+    "explanation": "Zig-zag biến ma trận 8×8 thành vector 1×64 để gom low-frequency trước."
+  },
+  {
+    "id": "XLA6-19",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Các hệ số sau lượng tử hóa trong JPEG thường được mã hóa tiếp bằng:",
+    "choices": [
+      "Only DCT",
+      "RLE và mã hóa entropy (Huffman)",
+      "Erosion và dilation",
+      "Prewitt và Sobel"
+    ],
+    "answer": 1,
+    "explanation": "Slide: sau zig-zag, dùng RLE (đặc biệt cho AC) và entropy coding (Huffman)."
+  },
+  {
+    "id": "XLA6-20",
+    "chapter": "XLA6",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Tiêu chí đánh giá chất lượng nén ảnh có thể chia thành:",
+    "choices": [
+      "Chủ quan (theo người quan sát) và khách quan (theo công thức)",
+      "Chỉ chủ quan",
+      "Chỉ khách quan",
+      "Chỉ theo dung lượng file"
+    ],
+    "answer": 0,
+    "explanation": "Slide nêu đánh giá chủ quan và khách quan; khách quan dùng RMS/MSE/SNR..."
+  },
+  {
+    "id": "XLA7-01",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Xử lý ảnh hình thái (morphological processing) thường được áp dụng mạnh nhất cho loại ảnh nào?",
+    "choices": [
+      "Ảnh nhị phân (binary)",
+      "Âm thanh số",
+      "Ảnh vector",
+      "Chỉ ảnh RGB 16-bit"
+    ],
+    "answer": 0,
+    "explanation": "Morphology thường minh họa trên ảnh nhị phân với phần tử cấu trúc (SE)."
+  },
+  {
+    "id": "XLA7-02",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phần tử cấu trúc (structuring element – SE) trong hình thái học đóng vai trò:",
+    "choices": [
+      "Bảng mã Huffman",
+      "Mẫu hình/miếng dò dùng để 'quét' và biến đổi hình dạng đối tượng",
+      "Ma trận DCT",
+      "Ngưỡng Otsu"
+    ],
+    "answer": 1,
+    "explanation": "SE là kernel hình học (vuông/đĩa...) dùng để quyết định co/giãn."
+  },
+  {
+    "id": "XLA7-03",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phép co (erosion) có tác dụng hình học chủ yếu là:",
+    "choices": [
+      "Làm đối tượng to ra",
+      "Làm đối tượng nhỏ lại (co/ăn mòn biên)",
+      "Đảo mức xám",
+      "Tăng số mức xám"
+    ],
+    "answer": 1,
+    "explanation": "Erosion làm co đối tượng; biên bị ăn mòn theo SE."
+  },
+  {
+    "id": "XLA7-04",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phép giãn (dilation) có tác dụng hình học chủ yếu là:",
+    "choices": [
+      "Làm đối tượng to ra (giãn/nở)",
+      "Làm đối tượng nhỏ lại",
+      "Nén ảnh",
+      "Tách vùng theo ngưỡng"
+    ],
+    "answer": 0,
+    "explanation": "Dilation làm đối tượng nở ra theo SE."
+  },
+  {
+    "id": "XLA7-05",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo khái niệm 'fits' trong erosion, một pixel đầu ra thường bằng 1 khi:",
+    "choices": [
+      "SE 'đụng' (hit) vào bất kỳ pixel 1 nào",
+      "SE 'lọt' hoàn toàn (fit) trong vùng đối tượng (pixel=1)",
+      "Giá trị pixel > T",
+      "Histogram đồng đều"
+    ],
+    "answer": 1,
+    "explanation": "Erosion: output=1 nếu SE fits trong đối tượng tại vị trí đó."
+  },
+  {
+    "id": "XLA7-06",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo khái niệm 'hits' trong dilation, một pixel đầu ra thường bằng 1 khi:",
+    "choices": [
+      "SE hits (chạm) vào ít nhất một pixel 1 của đối tượng",
+      "SE fit hoàn toàn",
+      "Pixel nằm trên biên Canny",
+      "Pixel có giá trị trung vị"
+    ],
+    "answer": 0,
+    "explanation": "Dilation: output=1 nếu SE hits đối tượng (giao khác rỗng)."
+  },
+  {
+    "id": "XLA7-07",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nếu tăng kích thước/ bán kính phần tử cấu trúc trong erosion, thường xảy ra:",
+    "choices": [
+      "Đối tượng ít bị co hơn",
+      "Đối tượng bị co mạnh hơn",
+      "Không ảnh hưởng",
+      "Ảnh tự động cân bằng histogram"
+    ],
+    "answer": 1,
+    "explanation": "SE lớn → erosion mạnh → đối tượng co nhiều hơn."
+  },
+  {
+    "id": "XLA7-08",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Nếu tăng kích thước/ bán kính phần tử cấu trúc trong dilation, thường xảy ra:",
+    "choices": [
+      "Đối tượng nở mạnh hơn",
+      "Đối tượng co lại",
+      "Không ảnh hưởng",
+      "Ảnh bị nhị phân hóa"
+    ],
+    "answer": 0,
+    "explanation": "SE lớn → dilation mạnh → đối tượng nở nhiều hơn."
+  },
+  {
+    "id": "XLA7-09",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phép mở (opening) được định nghĩa là:",
+    "choices": [
+      "Dilation rồi erosion",
+      "Erosion rồi dilation",
+      "Median rồi mean",
+      "Sobel rồi Canny"
+    ],
+    "answer": 1,
+    "explanation": "Opening = erosion sau đó dilation với cùng SE."
+  },
+  {
+    "id": "XLA7-10",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phép đóng (closing) được định nghĩa là:",
+    "choices": [
+      "Dilation rồi erosion",
+      "Erosion rồi dilation",
+      "Huffman rồi LZW",
+      "Log rồi power-law"
+    ],
+    "answer": 0,
+    "explanation": "Closing = dilation sau đó erosion với cùng SE."
+  },
+  {
+    "id": "XLA7-11",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Ứng dụng điển hình của opening là:",
+    "choices": [
+      "Lấp các lỗ nhỏ trong đối tượng",
+      "Loại bỏ các mảnh nhỏ/đầu nhọn và đứt các dải eo hẹp nối giữa đối tượng",
+      "Tăng độ bão hòa màu",
+      "Giảm blocking JPEG"
+    ],
+    "answer": 1,
+    "explanation": "Slide: opening loại bỏ mảnh nhỏ, góc nhọn và phá các dải eo hẹp nối."
+  },
+  {
+    "id": "XLA7-12",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Ứng dụng điển hình của closing là:",
+    "choices": [
+      "Loại bỏ mảnh nhỏ",
+      "Lấp các khoảng trống/lỗ nhỏ và nối các dải eo hẹp (khe hở nhỏ)",
+      "Chỉ làm mờ ảnh",
+      "Chỉ phát hiện biên"
+    ],
+    "answer": 1,
+    "explanation": "Slide: closing lấp khoảng trống nhỏ, nối các khe hẹp, làm đầy lỗ nhỏ."
+  },
+  {
+    "id": "XLA7-13",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Muốn loại bỏ các chấm trắng nhỏ (nhiễu 'muối') trên nền đen của ảnh nhị phân, phép toán phù hợp thường là:",
+    "choices": [
+      "Closing",
+      "Opening",
+      "Dilation",
+      "Không cần xử lý"
+    ],
+    "answer": 1,
+    "explanation": "Các chấm trắng nhỏ là đối tượng nhỏ → opening thường loại bỏ tốt."
+  },
+  {
+    "id": "XLA7-14",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Muốn lấp các lỗ đen nhỏ bên trong một vùng trắng lớn, phép toán phù hợp thường là:",
+    "choices": [
+      "Opening",
+      "Closing",
+      "Erosion",
+      "Roberts"
+    ],
+    "answer": 1,
+    "explanation": "Lỗ đen nhỏ trong vùng trắng → closing thường lấp tốt."
+  },
+  {
+    "id": "XLA7-15",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Mô tả nào đúng về ảnh hưởng của erosion lên nhiễu muối tiêu?",
+    "choices": [
+      "Erosion làm mất chấm tiêu (đen) tốt hơn",
+      "Erosion thường làm mất chấm muối (trắng) nhưng có thể làm mỏng đối tượng",
+      "Erosion không ảnh hưởng nhiễu",
+      "Erosion chỉ dùng cho ảnh xám"
+    ],
+    "answer": 1,
+    "explanation": "Erosion có xu hướng loại bớt các pixel 1 đơn lẻ (muối) nhưng cũng co đối tượng."
+  },
+  {
+    "id": "XLA7-16",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Mô tả nào đúng về ảnh hưởng của dilation lên nhiễu muối tiêu?",
+    "choices": [
+      "Dilation loại bỏ chấm muối tốt",
+      "Dilation có thể lấp chấm tiêu (đen) nhỏ nhưng cũng làm phình đối tượng",
+      "Dilation không ảnh hưởng",
+      "Dilation chỉ dùng cho ảnh màu"
+    ],
+    "answer": 1,
+    "explanation": "Dilation làm nở vùng 1 nên có thể lấp các lỗ đen nhỏ (tiêu) nhưng làm dày đối tượng."
+  },
+  {
+    "id": "XLA7-17",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong slide, các phép xử lý hình thái kết hợp (composite) chủ yếu tạo ra từ:",
+    "choices": [
+      "FFT và DCT",
+      "Erosion và dilation",
+      "Huffman và LZW",
+      "Sobel và Prewitt"
+    ],
+    "answer": 1,
+    "explanation": "Opening/Closing được tạo từ erosion và dilation."
+  },
+  {
+    "id": "XLA7-18",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Phát biểu nào đúng về mối quan hệ giữa opening và closing?",
+    "choices": [
+      "Opening = dilation rồi erosion; Closing = erosion rồi dilation",
+      "Opening làm trơn biên và loại bỏ chi tiết nhỏ; Closing làm trơn biên và lấp lỗ/khe nhỏ",
+      "Hai phép luôn cho kết quả giống nhau",
+      "Closing chỉ dùng cho ảnh xám"
+    ],
+    "answer": 1,
+    "explanation": "Opening thường loại bỏ vật nhỏ; closing thường lấp lỗ/khe và nối các chỗ đứt nhỏ."
+  },
+  {
+    "id": "XLA7-19",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong ví dụ minh họa với SE dạng đĩa, nếu erosion trước rồi dilation sau, ta đang thực hiện:",
+    "choices": [
+      "Closing",
+      "Opening",
+      "Canny",
+      "Otsu"
+    ],
+    "answer": 1,
+    "explanation": "Erosion → dilation là opening."
+  },
+  {
+    "id": "XLA7-20",
+    "chapter": "XLA7",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Một bài toán hình thái thường gặp trong slide là 'làm đầy vùng' (region filling). Mục tiêu là:",
+    "choices": [
+      "Chỉ phát hiện biên",
+      "Tô đầy phần bên trong của một đối tượng/miền kín",
+      "Nén ảnh",
+      "Chuyển RGB→CMY"
+    ],
+    "answer": 1,
+    "explanation": "Region filling nhằm làm đầy vùng bên trong đối tượng dựa trên SE và điều kiện biên."
+  },
+  {
+    "id": "XLA8-01",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, 'nhận dạng ảnh' (image recognition) là gì?",
+    "choices": [
+      "Tìm hàm tăng cường ảnh tốt nhất",
+      "Tìm quy luật/thuật toán để gán đối tượng vào lớp của nó",
+      "Chuyển ảnh RGB sang CMY",
+      "Chia ảnh thành khối 8×8 để nén"
+    ],
+    "answer": 1,
+    "explanation": "Slide: nhận dạng là tìm quy luật và thuật toán để gán đối tượng vào lớp (class) phù hợp."
+  },
+  {
+    "id": "XLA8-02",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Hai kiểu học chính trong nhận dạng theo slide là:",
+    "choices": [
+      "Lossless và Lossy",
+      "Học có giám sát và học không giám sát",
+      "Erosion và Dilation",
+      "RGB và HSV"
+    ],
+    "answer": 1,
+    "explanation": "Chương 8 nêu supervised learning và unsupervised learning."
+  },
+  {
+    "id": "XLA8-03",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Học có giám sát (supervised learning) thường dựa trên:",
+    "choices": [
+      "Không có mẫu học",
+      "Thư viện mẫu chuẩn (đã biết trước) để so sánh/huấn luyện",
+      "Histogram của ảnh",
+      "Ngẫu nhiên hoàn toàn"
+    ],
+    "answer": 1,
+    "explanation": "Slide: supervised dùng kiến thức biết trước và thư viện mẫu chuẩn."
+  },
+  {
+    "id": "XLA8-04",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Ưu điểm được slide nhấn mạnh của học có giám sát là:",
+    "choices": [
+      "Không cần đánh giá kết quả",
+      "Dễ đánh giá hiệu quả vì so sánh với mẫu và kết quả rõ ràng hơn",
+      "Không cần dữ liệu",
+      "Luôn chạy nhanh nhất"
+    ],
+    "answer": 1,
+    "explanation": "Supervised: so sánh với mẫu → kết quả rõ hơn, dễ đánh giá."
+  },
+  {
+    "id": "XLA8-05",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong học không giám sát (unsupervised learning), khó khăn chính là:",
+    "choices": [
+      "Có quá nhiều mẫu chuẩn",
+      "Không có thư viện mẫu chuẩn → phải tự xác định lớp/đặc trưng",
+      "Không thể dùng khoảng cách",
+      "Chỉ áp dụng cho ảnh nhị phân"
+    ],
+    "answer": 1,
+    "explanation": "Unsupervised không có nhãn/mẫu chuẩn nên phải tự tổ chức dữ liệu."
+  },
+  {
+    "id": "XLA8-06",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, các mẫu/đối tượng trong nhiều thuật toán nhận dạng không gian được biểu diễn trên:",
+    "choices": [
+      "Không gian đối tượng (object space) / vector đặc trưng",
+      "Không gian màu CMYK",
+      "Không gian tần số DCT",
+      "Không gian lưới in halftone"
+    ],
+    "answer": 0,
+    "explanation": "Slide: các mẫu được biểu diễn trên không gian đối tượng (vector) để tính khoảng cách."
+  },
+  {
+    "id": "XLA8-07",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Thuật toán k-means (k trung bình) thuộc loại:",
+    "choices": [
+      "Có giám sát",
+      "Không giám sát (clustering)",
+      "Chỉ dùng cho nén ảnh",
+      "Chỉ dùng cho phát hiện biên"
+    ],
+    "answer": 1,
+    "explanation": "Slide liệt kê k-means trong nhóm 'Tự học – Unsupervised learning'."
+  },
+  {
+    "id": "XLA8-08",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, bước 1 của k-means là:",
+    "choices": [
+      "Tính DCT",
+      "Chọn ngẫu nhiên K tâm (centroid) cho K cụm",
+      "Chọn ngẫu nhiên K ngưỡng Otsu",
+      "Tính Laplacian"
+    ],
+    "answer": 1,
+    "explanation": "Slide k-means: chọn K tâm ngẫu nhiên cho K cụm."
+  },
+  {
+    "id": "XLA8-09",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, bước lặp quan trọng của k-means bao gồm:",
+    "choices": [
+      "Gán đối tượng vào cụm gần nhất và cập nhật lại tâm",
+      "Chỉ tăng K liên tục",
+      "Chỉ chọn tâm ban đầu, không cập nhật",
+      "Chỉ dùng median filter"
+    ],
+    "answer": 0,
+    "explanation": "k-means: tính khoảng cách → gán vào nhóm gần nhất → cập nhật tâm → lặp."
+  },
+  {
+    "id": "XLA8-10",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Khoảng cách thường dùng trong k-means theo slide là:",
+    "choices": [
+      "Khoảng cách Manhattan",
+      "Khoảng cách Euclid",
+      "Khoảng cách Hamming",
+      "Khoảng cách cosine bắt buộc"
+    ],
+    "answer": 1,
+    "explanation": "Slide nêu 'thường dùng khoảng cách Euclid'."
+  },
+  {
+    "id": "XLA8-11",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Thuật toán 'dựa vào khoảng cách lớn nhất' (maximum distance) trong slide có ý tưởng nào nổi bật?",
+    "choices": [
+      "Chọn phần tử xa nhất để tạo tâm lớp mới",
+      "Luôn chọn phần tử gần nhất",
+      "Chỉ dùng ngưỡng histogram",
+      "Chỉ dùng gradient"
+    ],
+    "answer": 0,
+    "explanation": "Slide: Xk là phần tử xa nhất trở thành phần tử trung tâm Z2 của lớp mới."
+  },
+  {
+    "id": "XLA8-12",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Điều kiện kết thúc trong thuật toán khoảng cách lớn nhất (theo slide) có dạng:",
+    "choices": [
+      "Nếu Dk > θd1 thì kết thúc",
+      "Nếu Dk < θd1 thì kết thúc",
+      "Nếu K tăng thì kết thúc",
+      "Nếu ảnh hết nhiễu thì kết thúc"
+    ],
+    "answer": 1,
+    "explanation": "Slide: Nếu Dk < θ d1 thì kết thúc (phân lớp xong)."
+  },
+  {
+    "id": "XLA8-13",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "ISODATA là viết tắt của:",
+    "choices": [
+      "Image Signal Of Data",
+      "Iterative Self Organizing Data Analysis",
+      "Inverse Spatial Optical Data",
+      "Integrated Signal Optimization"
+    ],
+    "answer": 1,
+    "explanation": "Slide: ISODATA = Iterative Self Organizing Data Analysis."
+  },
+  {
+    "id": "XLA8-14",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, ISODATA có đặc điểm:",
+    "choices": [
+      "Cố định số lớp ngay từ đầu và không thay đổi",
+      "Tương đối mềm dẻo và không cố định các lớp",
+      "Chỉ làm việc với ảnh nhị phân",
+      "Luôn giống k-means"
+    ],
+    "answer": 1,
+    "explanation": "Slide: ISODATA mềm dẻo và không cố định lớp; có thể tách/nhóm."
+  },
+  {
+    "id": "XLA8-15",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, trong ISODATA có thao tác 'tách đôi lớp' khi:",
+    "choices": [
+      "Khoảng cách lớn hơn ngưỡng t1",
+      "Khoảng cách nhỏ hơn ngưỡng t2",
+      "PSNR thấp",
+      "Số pixel biên lớn"
+    ],
+    "answer": 0,
+    "explanation": "Slide: tách đôi lớp ban đầu nếu khoảng cách lớn hơn ngưỡng t1."
+  },
+  {
+    "id": "XLA8-16",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Thuật toán k láng giềng (k-nearest neighbour) theo slide dựa vào:",
+    "choices": [
+      "Vị trí/khoảng cách của đối tượng trong không gian đối tượng để xác định lớp",
+      "DCT của khối 8×8",
+      "Độ bão hòa HSV",
+      "Erosion của đối tượng"
+    ],
+    "answer": 0,
+    "explanation": "Slide: k láng giềng dựa vào vị trí/khoảng cách để xác định lớp đối tượng."
+  },
+  {
+    "id": "XLA8-17",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Trong nhận dạng theo cấu trúc (structural recognition), slide nêu có hai giai đoạn:",
+    "choices": [
+      "Lọc và nén",
+      "Xác định quy tắc xây dựng và xác định dạng dựa vào quy tắc",
+      "Erosion và dilation",
+      "Gradient và Laplacian"
+    ],
+    "answer": 1,
+    "explanation": "Slide: nhận dạng theo cấu trúc gồm xác định quy tắc xây dựng và nhận diện dựa trên quy tắc đó."
+  },
+  {
+    "id": "XLA8-18",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Mạng nơ ron Hopfield theo slide là:",
+    "choices": [
+      "Mạng nhiều lớp sâu (deep)",
+      "Mạng nơ ron 1 lớp, ánh xạ tự kết hợp, mô phỏng khả năng hồi tưởng",
+      "Mạng chỉ dùng cho nén JPEG",
+      "Mạng chỉ dùng cho phát hiện biên"
+    ],
+    "answer": 1,
+    "explanation": "Slide: Hopfield là mạng 1 lớp, tự kết hợp (associative), mô phỏng hồi tưởng."
+  },
+  {
+    "id": "XLA8-19",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Theo slide, mạng Hopfield yêu cầu tín hiệu vào có giá trị:",
+    "choices": [
+      "0 và 1",
+      "-1 và 1 (lưỡng cực)",
+      "0 đến 255",
+      "0 đến 1"
+    ],
+    "answer": 1,
+    "explanation": "Slide: Hopfield yêu cầu tín hiệu vào lưỡng cực -1 và 1."
+  },
+  {
+    "id": "XLA8-20",
+    "chapter": "XLA8",
+    "topic": "",
+    "difficulty": 2,
+    "question": "Mạng Kohonen (bản đồ tự tổ chức) theo slide học dựa trên:",
+    "choices": [
+      "Kỹ thuật cạnh tranh, kích hoạt địa phương và nơ ron lân cận",
+      "Học có giám sát với nhãn",
+      "DCT và Huffman",
+      "Ngưỡng Otsu"
+    ],
+    "answer": 0,
+    "explanation": "Slide: Kohonen học cạnh tranh, kích hoạt địa phương; các đối tượng gần nhau kích hoạt nơ ron gần nhau."
+  }
+];
+
+const KEY = "xla_quiz_stats_v1";
+
+function defaultStats() {
+  return {
+    attempts: 0,
+    bestScore: null,
+    bestTotal: null,
+    bestPercent: null,
+    last: null
+  };
+}
+
+function loadStats() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return defaultStats();
+    const v = JSON.parse(raw);
+    return Object.assign(defaultStats(), v);
+  } catch (e) {
+    return defaultStats();
+  }
+}
+
+function saveStats(stats) {
+  localStorage.setItem(KEY, JSON.stringify(stats));
+}
+
+function $(id) { return document.getElementById(id); }
+
+function shuffleInPlace(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function clone(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function shuffleChoicesForQuestion(q) {
+  const perm = [0,1,2,3];
+  shuffleInPlace(perm);
+  const newChoices = perm.map(i => q.choices[i]);
+  const newAnswer = perm.indexOf(q.answer);
+  return Object.assign({}, q, { choices: newChoices, answer: newAnswer });
+}
+
+function chapterName(id) {
+  const c = CHAPTERS.find(x => x.id === id);
+  return c ? c.name : id;
+}
+
+function difficultyLabel(d) {
+  if (d === 1) return "Dễ";
+  if (d === 2) return "Vừa";
+  if (d === 3) return "Khó";
+  return "—";
+}
+
+// App state
+let session = null;
+let lastConfig = null;
+
+function init() {
+  renderChapterList();
+  renderNotes();
+  updateSelectedCount();
+  updateBankInfo();
+
+  $("btn-select-all").addEventListener("click", () => {
+    document.querySelectorAll("input[data-chapter]").forEach(cb => cb.checked = true);
+    updateSelectedCount();
+  });
+  $("btn-select-none").addEventListener("click", () => {
+    document.querySelectorAll("input[data-chapter]").forEach(cb => cb.checked = false);
+    updateSelectedCount();
+  });
+
+  $("btn-start").addEventListener("click", startQuizFromSetup);
+  $("btn-exit").addEventListener("click", () => switchScreen("setup"));
+  $("btn-back").addEventListener("click", () => switchScreen("setup"));
+  $("btn-retry").addEventListener("click", () => {
+    if (!lastConfig) {
+      switchScreen("setup");
+      return;
+    }
+    startQuizWithConfig(lastConfig);
+  });
+  $("btn-wrong").addEventListener("click", () => {
+    if (!session || !session.questions) return;
+    const wrong = session.questions.filter((q, idx) => {
+      const a = session.answers[idx];
+      return a === null || a === undefined || a !== q.answer;
+    });
+    if (wrong.length === 0) {
+      alert("Bạn không có câu sai/bỏ trống trong lần này.");
+      return;
+    }
+    // start a new session only with wrong questions
+    startQuizCustom(wrong, Object.assign({}, lastConfig, { numq: "all", shuffleQuestions: true }));
+  });
+
+  $("btn-open-notes").addEventListener("click", () => {
+    $("notes").open = true;
+    $("notes").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("btn-reset").addEventListener("click", () => {
+    if (!confirm("Reset sẽ xóa thống kê lưu trong trình duyệt. Bạn chắc chứ?")) return;
+    localStorage.removeItem(KEY);
+    updateStatsUI();
+    alert("Đã reset.");
+  });
+
+  // when changing chapter selection
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t && t.matches("input[data-chapter]")) {
+      updateSelectedCount();
+    }
+  });
+
+  updateStatsUI();
+}
+
+function renderChapterList() {
+  const wrap = $("chapter-list");
+  wrap.innerHTML = "";
+  CHAPTERS.forEach(ch => {
+    const label = document.createElement("label");
+    label.className = "cb";
+    label.innerHTML = `
+      <input type="checkbox" data-chapter="${ch.id}" checked />
+      <div>
+        <div class="t">${ch.id} – ${ch.name}</div>
+        <div class="d">${ch.desc}</div>
+      </div>
+    `;
+    wrap.appendChild(label);
+  });
+}
+
+function renderNotes() {
+  const body = $("notes-body");
+  body.innerHTML = "";
+  CHAPTERS.forEach(ch => {
+    const det = document.createElement("details");
+    det.style.marginTop = "10px";
+    det.innerHTML = `<summary>${ch.id} – ${ch.name}</summary>`;
+    const ul = document.createElement("ul");
+    ul.className = "note";
+    (NOTES[ch.id] || []).forEach(line => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      ul.appendChild(li);
+    });
+    det.appendChild(ul);
+    body.appendChild(det);
+  });
+}
+
+function updateSelectedCount() {
+  const selected = getSelectedChapters();
+  $("count-selected").textContent = selected.length.toString();
+}
+
+function getSelectedChapters() {
+  const selected = [];
+  document.querySelectorAll("input[data-chapter]").forEach(cb => {
+    if (cb.checked) selected.push(cb.getAttribute("data-chapter"));
+  });
+  return selected;
+}
+
+function updateBankInfo() {
+  const n = QUESTION_BANK.length;
+  const per = Math.round(n / CHAPTERS.length);
+  $("bank-info").textContent = `Ngân hàng: ${n} câu (≈${per} câu/chương).`;
+}
+
+function updateStatsUI() {
+  const stats = loadStats();
+  $("stat-attempts").textContent = String(stats.attempts || 0);
+  if (stats.bestScore === null) {
+    $("stat-best").textContent = "—";
+  } else {
+    $("stat-best").textContent = `${stats.bestScore}/${stats.bestTotal} (${stats.bestPercent}%)`;
+  }
+}
+
+function startQuizFromSetup() {
+  const chapters = getSelectedChapters();
+  if (chapters.length === 0) {
+    alert("Bạn cần chọn ít nhất 1 chương.");
+    return;
+  }
+
+  const mode = $("mode").value;
+  const numq = $("numq").value;
+  const shuffleChoices = $("shuffleChoices").checked;
+  const shuffleQuestions = $("shuffleQuestions").checked;
+
+  const config = {
+    chapters,
+    mode,
+    numq,
+    shuffleChoices,
+    shuffleQuestions
+  };
+  lastConfig = config;
+  startQuizWithConfig(config);
+}
+
+function startQuizWithConfig(config) {
+  const pool = QUESTION_BANK.filter(q => config.chapters.includes(q.chapter));
+  if (pool.length === 0) {
+    alert("Không tìm thấy câu hỏi cho chương đã chọn.");
+    return;
+  }
+  let selected = clone(pool);
+  if (config.shuffleQuestions) shuffleInPlace(selected);
+
+  let nWanted = selected.length;
+  if (config.numq !== "all") {
+    nWanted = Math.min(parseInt(config.numq, 10), selected.length);
+  }
+  selected = selected.slice(0, nWanted);
+
+  if (config.shuffleChoices) {
+    selected = selected.map(q => shuffleChoicesForQuestion(q));
+  }
+
+  startQuizCustom(selected, config);
+}
+
+function startQuizCustom(questions, config) {
+  session = {
+    config,
+    questions,
+    answers: questions.map(_ => null),
+    revealed: questions.map(_ => false),
+    score: 0,
+    startedAt: Date.now(),
+    finishedAt: null
+  };
+
+  switchScreen("quiz");
+  renderQuestion(0);
+}
+
+function switchScreen(name) {
+  $("screen-setup").style.display = (name === "setup") ? "" : "none";
+  $("screen-quiz").style.display = (name === "quiz") ? "" : "none";
+  $("screen-result").style.display = (name === "result") ? "" : "none";
+
+  if (name === "setup") {
+    updateStatsUI();
+  }
+}
+
+function renderQuestion(idx) {
+  const q = session.questions[idx];
+  session.current = idx;
+
+  $("meta-chapter").textContent = q.chapter;
+  $("meta-id").textContent = q.id;
+  $("meta-topic").textContent = q.topic ? q.topic : "Chủ đề: —";
+  $("meta-diff").textContent = `Độ khó: ${difficultyLabel(q.difficulty)}`;
+
+  $("qtext").textContent = q.question;
+
+  $("qindex").textContent = String(idx + 1);
+  $("qtotal").textContent = String(session.questions.length);
+  $("qscore").textContent = String(sessionScoreSoFar());
+
+  const pct = Math.round(((idx + 1) / session.questions.length) * 100);
+  $("bar").style.width = pct + "%";
+
+  // Options
+  const wrap = $("options");
+  wrap.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  const picked = session.answers[idx];
+
+  q.choices.forEach((choice, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt";
+    btn.setAttribute("data-i", String(i));
+
+    const k = document.createElement("div");
+    k.className = "k";
+    k.textContent = letters[i];
+
+    const t = document.createElement("div");
+    t.textContent = choice;
+
+    btn.appendChild(k);
+    btn.appendChild(t);
+
+    if (picked === i) btn.classList.add("selected");
+
+    // disable in practice mode when revealed
+    const isRevealed = session.revealed[idx];
+    if (session.config.mode === "practice" && isRevealed) {
+      btn.disabled = true;
+    }
+
+    btn.addEventListener("click", () => {
+      selectAnswer(idx, i);
+    });
+
+    wrap.appendChild(btn);
+  });
+
+  // Feedback
+  const showFeedback = shouldShowFeedback(idx);
+  if (showFeedback) {
+    renderFeedback(idx);
+  } else {
+    $("feedback").style.display = "none";
+  }
+
+  renderNav(idx);
+}
+
+function selectAnswer(qIndex, choiceIndex) {
+  if (session.config.mode === "practice" && session.revealed[qIndex]) return;
+
+  session.answers[qIndex] = choiceIndex;
+
+  // Re-render to show selection
+  renderQuestion(qIndex);
+}
+
+function shouldShowFeedback(idx) {
+  if (session.config.mode === "practice") {
+    return session.revealed[idx];
+  }
+  // exam mode: only after finish
+  return false;
+}
+
+function renderFeedback(idx) {
+  const q = session.questions[idx];
+  const a = session.answers[idx];
+
+  const ok = (a !== null && a === q.answer);
+  $("feedback").style.display = "";
+  $("feedback").className = "feedback " + (ok ? "good" : "bad");
+  $("fb-title").textContent = ok ? "Đúng" : "Sai";
+  const expl = [
+    `Đáp án đúng: ${["A","B","C","D"][q.answer]}. ${q.choices[q.answer]}`,
+    "",
+    "Giải thích:",
+    q.explanation || "—"
+  ].join("\n");
+  $("fb-expl").textContent = expl;
+
+  // highlight correct/wrong options
+  document.querySelectorAll("#options .opt").forEach(btn => {
+    const i = parseInt(btn.getAttribute("data-i"), 10);
+    btn.classList.remove("correct", "wrong");
+    if (i === q.answer) btn.classList.add("correct");
+    if (a !== null && i === a && a !== q.answer) btn.classList.add("wrong");
+  });
+}
+
+function renderNav(idx) {
+  const nav = $("nav");
+  nav.innerHTML = "";
+
+  const prev = document.createElement("button");
+  prev.type = "button";
+  prev.className = "btn";
+  prev.textContent = "← Câu trước";
+  prev.disabled = (idx === 0);
+  prev.addEventListener("click", () => renderQuestion(idx - 1));
+
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "btn";
+  next.textContent = "Câu tiếp theo →";
+  next.disabled = (idx === session.questions.length - 1);
+  next.addEventListener("click", () => renderQuestion(idx + 1));
+
+  const check = document.createElement("button");
+  check.type = "button";
+  check.className = "btn primary";
+
+  if (session.config.mode === "practice") {
+    const already = session.revealed[idx];
+    check.textContent = already ? "Đã kiểm tra" : "Kiểm tra";
+    check.disabled = already || session.answers[idx] === null;
+    check.addEventListener("click", () => {
+      session.revealed[idx] = true;
+      renderQuestion(idx);
+    });
+  } else {
+    check.textContent = (idx === session.questions.length - 1) ? "Nộp bài" : "Lưu & tiếp tục";
+    check.disabled = (session.answers[idx] === null);
+    check.addEventListener("click", () => {
+      if (idx === session.questions.length - 1) {
+        finishExam();
+      } else {
+        renderQuestion(idx + 1);
+      }
+    });
+  }
+
+  const finish = document.createElement("button");
+  finish.type = "button";
+  finish.className = "btn danger";
+  finish.textContent = "Kết thúc";
+  finish.addEventListener("click", () => {
+    if (session.config.mode === "practice") {
+      // in practice mode: allow finish anytime
+      finishPractice();
+    } else {
+      // exam mode: confirm
+      if (!confirm("Bạn chắc chắn muốn nộp bài (thi thử) ngay bây giờ?")) return;
+      finishExam();
+    }
+  });
+
+  nav.appendChild(prev);
+  nav.appendChild(next);
+  nav.appendChild(check);
+  nav.appendChild(finish);
+}
+
+function sessionScoreSoFar() {
+  // practice mode: count only revealed questions (to make score feel fair)
+  let score = 0;
+  for (let i = 0; i < session.questions.length; i++) {
+    if (session.config.mode === "practice" && !session.revealed[i]) continue;
+    if (session.answers[i] !== null && session.answers[i] === session.questions[i].answer) score++;
+  }
+  return score;
+}
+
+function computeFinalScore() {
+  let score = 0;
+  for (let i = 0; i < session.questions.length; i++) {
+    if (session.answers[i] !== null && session.answers[i] === session.questions[i].answer) score++;
+  }
+  return score;
+}
+
+function finishPractice() {
+  session.finishedAt = Date.now();
+  // reveal all to compute full score and show wrong list
+  session.revealed = session.revealed.map(_ => true);
+  showResult("Luyện tập");
+}
+
+function finishExam() {
+  session.finishedAt = Date.now();
+  showResult("Thi thử");
+}
+
+function showResult(modeLabel) {
+  const total = session.questions.length;
+  const score = computeFinalScore();
+  const percent = Math.round((score / total) * 100);
+
+  $("r-score").textContent = String(score);
+  $("r-total").textContent = String(total);
+  $("r-percent").textContent = percent + "%";
+  $("r-mode").textContent = modeLabel;
+
+  // Breakdown by chapter
+  const by = {};
+  session.questions.forEach((q, idx) => {
+    if (!by[q.chapter]) by[q.chapter] = { total: 0, correct: 0 };
+    by[q.chapter].total++;
+    if (session.answers[idx] !== null && session.answers[idx] === q.answer) by[q.chapter].correct++;
+  });
+
+  const bwrap = document.createElement("div");
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Chương</th>
+        <th>Đúng</th>
+        <th>Tổng</th>
+        <th>Tỷ lệ</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  `;
+  const tbody = table.querySelector("tbody");
+
+  Object.keys(by).sort().forEach(ch => {
+    const row = document.createElement("tr");
+    const c = by[ch];
+    const pct = Math.round((c.correct / c.total) * 100);
+    row.innerHTML = `
+      <td>${ch} – ${chapterName(ch)}</td>
+      <td>${c.correct}</td>
+      <td>${c.total}</td>
+      <td>${pct}%</td>
+    `;
+    tbody.appendChild(row);
+  });
+  bwrap.appendChild(table);
+
+  const rbd = $("r-breakdown");
+  rbd.innerHTML = "";
+  rbd.appendChild(bwrap);
+
+  // Wrong list
+  const wrong = [];
+  session.questions.forEach((q, idx) => {
+    const a = session.answers[idx];
+    if (a === null || a !== q.answer) {
+      wrong.push({ q, idx, a });
+    }
+  });
+
+  const wwrap = $("r-wrong-list");
+  wwrap.innerHTML = "";
+  if (wrong.length === 0) {
+    const p = document.createElement("div");
+    p.textContent = "Không có câu sai/bỏ trống. Tốt.";
+    wwrap.appendChild(p);
+  } else {
+    wrong.slice(0, 200).forEach((it) => {
+      const q = it.q;
+      const a = it.a;
+      const div = document.createElement("div");
+      div.style.marginTop = "10px";
+      div.style.padding = "10px 12px";
+      div.style.border = "1px solid var(--border)";
+      div.style.borderRadius = "12px";
+      div.style.background = "#fff";
+
+      const head = document.createElement("div");
+      head.style.display = "flex";
+      head.style.justifyContent = "space-between";
+      head.style.gap = "8px";
+      head.style.flexWrap = "wrap";
+
+      const left = document.createElement("div");
+      left.innerHTML = `<span class="chip">${q.chapter}</span> <span class="chip gray">${q.id}</span>`;
+      const tag = document.createElement("span");
+      tag.className = "tag " + ((a === null) ? "bad" : "bad");
+      tag.textContent = (a === null) ? "Bỏ trống" : "Sai";
+
+      head.appendChild(left);
+      head.appendChild(tag);
+
+      const qt = document.createElement("div");
+      qt.style.marginTop = "8px";
+      qt.style.fontWeight = "900";
+      qt.textContent = q.question;
+
+      const ans = document.createElement("div");
+      ans.style.marginTop = "6px";
+      const letters = ["A","B","C","D"];
+      const your = (a === null) ? "—" : `${letters[a]}. ${q.choices[a]}`;
+      ans.innerHTML = `
+        <div class="muted">Bạn chọn: <strong>${your}</strong></div>
+        <div class="muted">Đáp án đúng: <strong>${letters[q.answer]}. ${q.choices[q.answer]}</strong></div>
+      `;
+
+      const ex = document.createElement("div");
+      ex.className = "muted";
+      ex.style.marginTop = "6px";
+      ex.style.whiteSpace = "pre-line";
+      ex.textContent = "Giải thích: " + (q.explanation || "—");
+
+      div.appendChild(head);
+      div.appendChild(qt);
+      div.appendChild(ans);
+      div.appendChild(ex);
+
+      wwrap.appendChild(div);
+    });
+  }
+
+  // update stats
+  const stats = loadStats();
+  stats.attempts = (stats.attempts || 0) + 1;
+  stats.last = {
+    score, total, percent,
+    mode: modeLabel,
+    at: new Date().toISOString()
+  };
+  if (stats.bestScore === null || percent > stats.bestPercent) {
+    stats.bestScore = score;
+    stats.bestTotal = total;
+    stats.bestPercent = percent;
+  }
+  saveStats(stats);
+
+  updateStatsUI();
+  switchScreen("result");
+}
+
+// boot
+init();
+</script>
+</body>
+</html>
